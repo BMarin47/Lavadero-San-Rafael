@@ -4,6 +4,8 @@ import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import {
   VEHICLE_CATEGORIES_CONFIG,
   calculateEndTimeFromMinutes,
+  AGENDA_CERRADA,
+  AGENDA_CERRADA_MENSAJE,
 } from '@/lib/config';
 import type { VehicleCategoryType } from '@/lib/config';
 
@@ -25,11 +27,13 @@ export const BLOCKED_BOOKING_DATES: readonly string[] = [
 ];
 
 export function isBlockedBookingDate(dateString: string): boolean {
+  if (AGENDA_CERRADA) return true;
   if (!dateString) return false;
   return BLOCKED_BOOKING_DATES.includes(dateString.trim());
 }
 
 export function isAllowedBookingDate(dateString: string): boolean {
+  if (AGENDA_CERRADA) return false;
   if (!dateString) return false;
   const trimmed = dateString.trim();
   const parts = trimmed.split('-').map(Number);
@@ -293,6 +297,23 @@ export class ScheduleService {
     // Usamos fecha UTC al mediodía para determinar con certeza el día de la semana sin sesgos de zona horaria
     const dateObj = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
     const dayOfWeek = dateObj.getUTCDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+
+    // 0. Bloqueo central por Pausa Temporal / Vacaciones / Ausencia
+    if (AGENDA_CERRADA) {
+      const allowedSlots = getAllowedSlotsForVehicle(vehicleType, dayOfWeek);
+      return {
+        isOpen: false,
+        reasonClosed: AGENDA_CERRADA_MENSAJE,
+        slots: allowedSlots.map((slot) => ({
+          startTime: slot.startTime,
+          endTime: slot.endTime,
+          totalCapacity: MAX_CAPACITY_PER_SLOT,
+          bookedCount: MAX_CAPACITY_PER_SLOT,
+          remainingCapacity: 0,
+          isAvailable: false,
+        })),
+      };
+    }
 
     // 1. Domingos siempre cerrado
     if (dayOfWeek === 0) {

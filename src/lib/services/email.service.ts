@@ -1,6 +1,7 @@
 import { Resend } from 'resend';
 import { sanitizeWhatsAppPhone, resolveVehicleDisplayName } from './booking.service';
-import { BRAND_CONFIG, VEHICLE_EMAIL_TITLES, VehicleCategoryType } from '@/lib/config';
+import { BRAND_CONFIG,
+  formatDateToAR, VEHICLE_EMAIL_TITLES, VehicleCategoryType } from '@/lib/config';
 import { normalizeVehicleType } from './schedule.service';
 import { escapeHtml, sanitizePlainText, sanitizeEmailInput } from '@/lib/validations/booking.schema';
 
@@ -370,7 +371,7 @@ export class EmailService {
                 </tr>
                 <tr>
                   <td style="padding: 4px 0; font-size: 13px; color: #94a3b8;">Fecha solicitada:</td>
-                  <td style="padding: 4px 0; font-size: 13px; color: #ffffff; text-align: right; font-weight: 700;">📅 ${escapeHtml(sanitizePlainText(params.appointmentDate, 30))}</td>
+                  <td style="padding: 4px 0; font-size: 13px; color: #ffffff; text-align: right; font-weight: 700;">📅 ${escapeHtml(sanitizePlainText(formatDateToAR(params.appointmentDate), 30))}</td>
                 </tr>
                 <tr>
                   <td style="padding: 4px 0; font-size: 13px; color: #94a3b8;">Horario de atención:</td>
@@ -908,7 +909,7 @@ export class EmailService {
           : ADMIN_CONFIRMATION_EMAIL;
       const clientName = escapeHtml(sanitizePlainText(params.clientName, 80) || 'Estimado/a cliente');
       const vehicle = escapeHtml(resolveVehicleDisplayName(sanitizePlainText(params.vehicle, 80) || 'Vehículo'));
-      const date = escapeHtml(sanitizePlainText(params.date, 30) || 'Fecha programada');
+      const date = escapeHtml(sanitizePlainText(formatDateToAR(params.date), 30) || 'Fecha programada');
       const time = escapeHtml(sanitizePlainText(params.time, 40) || 'Horario programado');
       const service = escapeHtml(sanitizePlainText(params.service, 100) || 'Lavado Detailing');
 

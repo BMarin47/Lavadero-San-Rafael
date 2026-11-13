@@ -8,7 +8,7 @@ import {
   sanitizeEmailInput,
   formatWhatsAppArgPhone,
 } from '@/lib/validations/booking.schema';
-import { BRAND_CONFIG, calculateBookingPrice } from '@/lib/config';
+import { BRAND_CONFIG, calculateBookingPrice, AGENDA_CERRADA, AGENDA_CERRADA_MENSAJE } from '@/lib/config';
 import { createClient } from '@/utils/supabase/server';
 import { parseArgentinaAppointmentDate } from '@/lib/services/reminder.service';
 import { Pool } from 'pg';
@@ -118,6 +118,12 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (AGENDA_CERRADA) {
+    return NextResponse.json(
+      { error: AGENDA_CERRADA_MENSAJE },
+      { status: 403 }
+    );
+  }
   try {
     // Obtener usuario si existe sesión activa (opcional, para vincular el turno)
     let user: any = null;

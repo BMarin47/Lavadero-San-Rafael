@@ -34,6 +34,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
+import { formatDateToAR } from '@/lib/config';
 
 interface AdminTurno {
   id: string;
@@ -980,7 +981,7 @@ export default function AdminClient({ user }: { user: User }) {
 
                         <div>
                           <span className="text-[10px] font-bold text-slate-400 uppercase block">Fecha y Hora:</span>
-                          <span className="text-white font-extrabold block">📅 {t.date}</span>
+                          <span className="text-white font-extrabold block">📅 {formatDateToAR(t.date)}</span>
                           <span className="text-cyan-300 font-bold block">⏰ {t.time}</span>
                         </div>
                       </div>
@@ -1238,7 +1239,7 @@ export default function AdminClient({ user }: { user: User }) {
                       {revenueReport.turnosFiltrados.map((t) => (
                         <tr key={t.id} className="hover:bg-white/[0.02] transition-colors">
                           <td className="py-3 font-mono text-slate-300">
-                            {t.date} • {t.time}
+                            {formatDateToAR(t.date)} • {t.time}
                           </td>
                           <td className="py-3 font-bold text-white">
                             {t.nombre_cliente}

@@ -9,6 +9,7 @@ import { parseArgentinaAppointmentDate } from '@/lib/services/reminder.service';
 import { createClient } from '@/utils/supabase/server';
 import { Pool } from 'pg';
 import { prisma } from '@/lib/prisma';
+import { AGENDA_CERRADA, AGENDA_CERRADA_MENSAJE } from '@/lib/config';
 import {
   sanitizePlainText,
   sanitizeEmailInput,
@@ -72,6 +73,12 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (AGENDA_CERRADA) {
+    return NextResponse.json(
+      { error: AGENDA_CERRADA_MENSAJE },
+      { status: 403 }
+    );
+  }
   try {
     const rawBody = (await request.json()) as CreateBookingDTO;
     const body: CreateBookingDTO = {

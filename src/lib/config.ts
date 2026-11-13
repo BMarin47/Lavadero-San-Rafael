@@ -399,6 +399,10 @@ export interface SlotAvailability {
   isAvailable: boolean;
 }
 
+export const AGENDA_CERRADA = true;
+export const AGENDA_CERRADA_MENSAJE =
+  'Agenda cerrada temporalmente por vacaciones / ausencia. Volvemos pronto.';
+
 export const MAX_CAPACITY_PER_SLOT = 1;
 
 export const BLOCKED_BOOKING_DATES: readonly string[] = [
@@ -406,11 +410,13 @@ export const BLOCKED_BOOKING_DATES: readonly string[] = [
 ];
 
 export function isBlockedBookingDate(dateString: string): boolean {
+  if (AGENDA_CERRADA) return true;
   if (!dateString) return false;
   return BLOCKED_BOOKING_DATES.includes(dateString.trim());
 }
 
 export function isAllowedBookingDate(dateString: string): boolean {
+  if (AGENDA_CERRADA) return false;
   if (!dateString) return false;
   const trimmed = dateString.trim();
   const parts = trimmed.split('-').map(Number);
@@ -667,4 +673,37 @@ export function resolveVehicleDisplayName(
     return trimmed;
   }
   return vehicleModel?.trim() || 'Vehículo';
+}
+
+
+/**
+ * Formatea una fecha (YYYY-MM-DD, ISO o Date) al estándar visual de Argentina (DD-MM-YYYY).
+ * Utiliza split('-').reverse().join('-') para evitar desfases de huso horario (UTC vs UTC-3).
+ * Ejemplo: '2026-11-14' -> '14-11-2026'
+ */
+export function formatDateToAR(dateInput?: string | Date | null): string {
+  if (!dateInput) return '';
+  if (dateInput instanceof Date) {
+    const day = String(dateInput.getDate()).padStart(2, '0');
+    const month = String(dateInput.getMonth() + 1).padStart(2, '0');
+    const year = dateInput.getFullYear();
+    return `${day}-${month}-${year}`;
+  }
+  const clean = String(dateInput).trim();
+  // Formato YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+    return clean.split('-').reverse().join('-');
+  }
+  // Formato YYYY/MM/DD
+  if (/^\d{4}\/\d{2}\/\d{2}$/.test(clean)) {
+    return clean.split('/').reverse().join('-');
+  }
+  // Formato ISO con hora (ej: 2026-11-14T...)
+  if (clean.includes('T')) {
+    const onlyDate = clean.split('T')[0];
+    if (/^\d{4}-\d{2}-\d{2}$/.test(onlyDate)) {
+      return onlyDate.split('-').reverse().join('-');
+    }
+  }
+  return clean;
 }

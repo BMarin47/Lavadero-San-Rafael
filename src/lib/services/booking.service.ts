@@ -9,6 +9,7 @@ import {
   BASE_PRICES,
   VEHICLE_TYPE_LABELS,
   BRAND_CONFIG,
+  formatDateToAR,
   VehicleCategoryType,
 } from '@/lib/config';
 
@@ -139,7 +140,7 @@ export function generateWhatsAppBookingUrl(params: {
     `¡Hola Lavadero San Rafael! ${String.fromCodePoint(0x1f44b)}`,
     'Acabo de confirmar una reserva a través de la Web App:',
     '',
-    `${String.fromCodePoint(0x1f4c5)} *Fecha:* ${params.appointmentDate}`,
+    `${String.fromCodePoint(0x1f4c5)} *Fecha:* ${formatDateToAR(params.appointmentDate)}`,
     `${String.fromCodePoint(0x23f0)} *Horario:* ${params.startTime} a ${params.endTime} hs`,
     `${String.fromCodePoint(0x1f697)} *Vehículo:* ${vehicleDisplay}`,
     `${String.fromCodePoint(0x1f9fc)} *Servicio:* ${params.serviceDescription}`,
@@ -189,7 +190,7 @@ export function generateWhatsAppCancellationUrl(params: {
     'Te informamos que tu reserva de turno ha sido *CANCELADA* en nuestro sistema:',
     '',
     `${String.fromCodePoint(0x1f697)} *Vehículo:* ${vehicleDisplay}`,
-    `${String.fromCodePoint(0x1f4c5)} *Fecha:* ${params.date || '-'}`,
+    `${String.fromCodePoint(0x1f4c5)} *Fecha:* ${formatDateToAR(params.date) || '-'}`,
     `${String.fromCodePoint(0x23f0)} *Horario:* ${params.time || '-'}`,
   ];
 

@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { fireSuccessConfetti } from '@/lib/confetti';
-import { BRAND_CONFIG, resolveVehicleDisplayName } from '@/lib/config';
+import { BRAND_CONFIG, resolveVehicleDisplayName, formatDateToAR } from '@/lib/config';
 import {
   CheckCircle2,
   Calendar,
@@ -113,7 +113,7 @@ function ReservaExitosaContent() {
 
   if (booking) {
     const displayVehicle = resolveVehicleDisplayName(booking.vehicleSummary || booking.vehicleType);
-    lines.push(`${String.fromCodePoint(0x1f4c5)} *Fecha:* ${booking.appointmentDate}`);
+    lines.push(`${String.fromCodePoint(0x1f4c5)} *Fecha:* ${formatDateToAR(booking.appointmentDate)}`);
     lines.push(`${String.fromCodePoint(0x23f0)} *Horario:* ${booking.startTime} a ${booking.endTime} hs`);
     lines.push(`${String.fromCodePoint(0x1f697)} *Vehículo:* ${displayVehicle}`);
     lines.push(`${String.fromCodePoint(0x1f9fc)} *Servicio:* ${booking.serviceDescription}`);
@@ -261,7 +261,7 @@ function ReservaExitosaContent() {
                 <div>
                   <div className="text-xs text-slate-400 font-semibold">Fecha y Horario</div>
                   <div className="font-extrabold text-white mt-0.5">
-                    {booking.appointmentDate}
+                    {formatDateToAR(booking.appointmentDate)}
                   </div>
                   <div className="text-xs text-cyan-300 font-bold">
                     {booking.startTime} a {booking.endTime} hs

@@ -9,6 +9,8 @@ import {
   areTimeSlotsOverlapping,
   getAllowedSlotsForVehicle,
   getVehicleDurationHours,
+  AGENDA_CERRADA,
+  AGENDA_CERRADA_MENSAJE,
 } from '@/lib/config';
 import type { VehicleType } from '@/components/VehicleSelector';
 import { Clock, Calendar, AlertCircle, Loader2 } from 'lucide-react';
@@ -33,11 +35,13 @@ export const BLOCKED_BOOKING_DATES: readonly string[] = [
 ];
 
 export const isBlockedDate = (dateString: string): boolean => {
+  if (AGENDA_CERRADA) return true;
   if (!dateString) return false;
   return BLOCKED_BOOKING_DATES.includes(dateString.trim());
 };
 
 export const shouldDisableDate = (dateString: string): boolean => {
+  if (AGENDA_CERRADA) return true;
   if (!dateString) return true;
   const trimmed = dateString.trim();
   const parts = trimmed.split('-').map(Number);
@@ -95,7 +99,7 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
 
   const handleDaySelect = (dateString: string, isDisabled: boolean) => {
     // Bloquear clic en otros días o doble clic mientras la API está cargando horarios
-    if (isDisabled || loading || isFetchingRef.current) return;
+    if (AGENDA_CERRADA || isDisabled || loading || isFetchingRef.current) return;
     if (dateString === selectedDate && !fetchError) return;
 
     isFetchingRef.current = true;
@@ -121,6 +125,17 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
     }
 
     const expectedSlots = getAllowedSlotsForVehicle(vehicleType, dayOfWeek);
+
+    if (AGENDA_CERRADA) {
+      return expectedSlots.map((targetSlot) => ({
+        startTime: targetSlot.startTime,
+        endTime: targetSlot.endTime,
+        totalCapacity: MAX_CAPACITY_PER_SLOT,
+        bookedCount: MAX_CAPACITY_PER_SLOT,
+        remainingCapacity: 0,
+        isAvailable: false,
+      }));
+    }
 
     // 1. Si la API ya trajo los turnos que corresponden a esta categoría, usarlos directamente
     const apiMatchingSlots = slots.filter((s) =>
@@ -172,7 +187,8 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
       const dateString = `${yyyy}-${mm}-${dd}`;
       const isSunday = d.getDay() === 0;
       const isBlocked = isBlockedDate(dateString);
-      const isOpenDay = !isSunday && !isBlocked;
+      const isClosedByAgenda = AGENDA_CERRADA;
+      const isOpenDay = !isSunday && !isBlocked && !isClosedByAgenda;
       const isDisabled = !isOpenDay;
 
       days.push({
@@ -190,6 +206,15 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
 
   // Consultar disponibilidad al cambiar de fecha o categoría de vehículo
   const fetchAvailability = React.useCallback(async () => {
+    if (AGENDA_CERRADA) {
+      isFetchingRef.current = false;
+      setLoading(false);
+      setIsOpen(false);
+      setReasonClosed(AGENDA_CERRADA_MENSAJE);
+      setSlots([]);
+      onSlotChange(null);
+      return;
+    }
     if (!selectedDate) {
       isFetchingRef.current = false;
       setLoading(false);
@@ -256,6 +281,13 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
     fetchAvailability();
   }, [fetchAvailability]);
 
+  // Si la agenda está cerrada por vacaciones o ausencia, deseleccionar turno de inmediato
+  useEffect(() => {
+    if (AGENDA_CERRADA && selectedSlot) {
+      onSlotChange(null);
+    }
+  }, [selectedSlot, onSlotChange]);
+
   // Si el turno seleccionado quedó en el pasado o se agotó, deseleccionarlo
   useEffect(() => {
     if (!selectedSlot) return;
@@ -303,6 +335,15 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
   if (compact) {
     return (
       <div className="space-y-3">
+        {/* Aviso de Pausa Temporal (Compacto) */}
+        {AGENDA_CERRADA && (
+          <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-200 flex items-center gap-3 backdrop-blur-md shadow-lg shadow-amber-950/20">
+            <AlertCircle className="w-5 h-5 text-amber-400 shrink-0" />
+            <div className="text-xs sm:text-sm font-bold text-amber-100 leading-snug">
+              {AGENDA_CERRADA_MENSAJE}
+            </div>
+          </div>
+        )}
         {/* Carrusel Horizontal Swipeable de Días */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
@@ -358,6 +399,8 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                         <Loader2 className="w-2.5 h-2.5 animate-spin text-cyan-300" />
                         <span>...</span>
                       </>
+                    ) : AGENDA_CERRADA ? (
+                      'Ocupado'
                     ) : !d.isOpen ? (
                       'Cerrado'
                     ) : (
@@ -542,6 +585,21 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
         </span>
       </div>
 
+      {/* Aviso de Pausa Temporal (Standard) */}
+      {AGENDA_CERRADA && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-200 flex items-center gap-3.5 backdrop-blur-xl shadow-xl shadow-amber-950/30">
+          <AlertCircle className="w-6 h-6 text-amber-400 shrink-0" />
+          <div className="space-y-0.5">
+            <h3 className="text-sm sm:text-base font-extrabold text-amber-100 tracking-tight">
+              {AGENDA_CERRADA_MENSAJE}
+            </h3>
+            <p className="text-xs text-amber-300/80">
+              Todos los días y horarios se encuentran bloqueados temporalmente por vacaciones / ausencia.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Selector de Fecha */}
       <div className="space-y-3.5">
         <div className="flex items-center justify-between">
@@ -597,6 +655,8 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                       <Loader2 className="w-3 h-3 animate-spin text-cyan-300" />
                       <span>Cargando</span>
                     </>
+                  ) : AGENDA_CERRADA ? (
+                    'Ocupado'
                   ) : !d.isOpen ? (
                     'Cerrado'
                   ) : (
@@ -737,9 +797,11 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                           <div className="text-xs text-slate-400 pl-6">
                             {isPast
                               ? 'No disponible (horario ya transcurrido)'
+                              : AGENDA_CERRADA
+                              ? 'Bloqueado (Ocupado por ausencia)'
                               : slot.isAvailable
                               ? `1 cupo disponible (${durationHours} hs)`
-                              : 'Agotado'}
+                              : 'Ocupado'}
                           </div>
                         </div>
 
@@ -758,9 +820,11 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                             ? '✓ Seleccionado'
                             : isPast
                             ? 'No disponible'
+                            : AGENDA_CERRADA
+                            ? 'Ocupado'
                             : slot.isAvailable
                             ? 'Disponible'
-                            : 'Agotado'}
+                            : 'Ocupado'}
                         </span>
                       </motion.button>
                     );

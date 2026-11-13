@@ -17,8 +17,11 @@ import {
 import {
   BRAND_CONFIG,
   calculateBookingPrice,
+  formatDateToAR,
   getAllowedSlotsForVehicle,
   normalizeVehicleType,
+  AGENDA_CERRADA,
+  AGENDA_CERRADA_MENSAJE,
 } from '@/lib/config';
 import { BookingFormValidationSchema } from '@/lib/validations/booking.schema';
 import type {
@@ -406,6 +409,10 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
 
   // Manejador de Reserva y Redirección
   const handleSubmitBooking = async () => {
+    if (AGENDA_CERRADA) {
+      showToast('Agenda cerrada', AGENDA_CERRADA_MENSAJE, 'warning');
+      return;
+    }
 
     if (!selectedDate || !selectedSlot) {
       setOpenSection('datetime');
@@ -638,7 +645,7 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
           `¡Hola Lavadero San Rafael! ${String.fromCodePoint(0x1f44b)}`,
           'Quiero confirmar mi reserva de turno con *Pago en Efectivo o transferencia*:',
           '',
-          `${String.fromCodePoint(0x1f4c5)} *Fecha:* ${selectedDate}`,
+          `${String.fromCodePoint(0x1f4c5)} *Fecha:* ${selectedDate ? (formatDateToAR(selectedDate) || selectedDate.split('-').reverse().join('-')) : ''}`,
           `${String.fromCodePoint(0x23f0)} *Horario:* ${selectedSlot.startTime} a ${selectedSlot.endTime} hs`,
           `${String.fromCodePoint(0x1f697)} *Vehículo:* ${vehicleSummaryDisplay}`,
           `${String.fromCodePoint(0x1f9fc)} *Servicio:* ${serviceDescription}`,
@@ -658,7 +665,7 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
 
         setConfirmedBookingData({
           whatsAppUrl,
-          summaryText: `${selectedDate} de ${selectedSlot.startTime} a ${selectedSlot.endTime} hs • ${vehicleSummaryDisplay}`,
+          summaryText: `${formatDateToAR(selectedDate)} de ${selectedSlot.startTime} a ${selectedSlot.endTime} hs • ${vehicleSummaryDisplay}`,
         });
 
         showToast(
@@ -1049,6 +1056,22 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
         {/* 1. SECCIÓN DE INICIAR SESIÓN / AUTENTICACIÓN (PRIMERO DEBAJO DEL NAVBAR) */}
         {!user ? (
           <div className="space-y-6 sm:space-y-8 animate-in fade-in zoom-in-95 duration-500">
+            {/* AVISO AGENDA CERRADA POR VACACIONES */}
+            {AGENDA_CERRADA && (
+              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-amber-500/20 border-2 border-amber-500/40 text-amber-100 flex items-start sm:items-center gap-3.5 backdrop-blur-xl shadow-2xl shadow-amber-950/30">
+                <div className="w-10 h-10 rounded-2xl bg-amber-500/25 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 shadow-md shadow-amber-500/20">
+                  <AlertCircle className="w-5 h-5" />
+                </div>
+                <div className="space-y-0.5 flex-1 min-w-0">
+                  <h3 className="text-sm sm:text-base font-black text-amber-200 tracking-tight">
+                    {AGENDA_CERRADA_MENSAJE}
+                  </h3>
+                  <p className="text-xs text-amber-300/80">
+                    Las reservas online y la toma de turnos se encuentran temporalmente pausadas.
+                  </p>
+                </div>
+              </div>
+            )}
             {/* BLOQUE DE INICIAR SESIÓN PRIMERO */}
             <div className="luxury-glass-card rounded-3xl p-6 sm:p-10 text-center neon-border-cyan relative overflow-hidden">
               {/* Resplandor superior sutil */}
@@ -1159,6 +1182,22 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
         ) : (
           /* FORMULARIO COMPACTO MOBILE PWA CON ACORDEÓN Y SELECTOR HORIZONTAL */
           <div className="space-y-3 animate-in fade-in duration-300">
+            {/* AVISO AGENDA CERRADA POR VACACIONES */}
+            {AGENDA_CERRADA && (
+              <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-amber-500/20 border-2 border-amber-500/40 text-amber-100 flex items-start sm:items-center gap-3.5 backdrop-blur-xl shadow-xl shadow-amber-950/30">
+                <div className="w-10 h-10 rounded-2xl bg-amber-500/25 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 shadow-md shadow-amber-500/20">
+                  <AlertCircle className="w-5 h-5" />
+                </div>
+                <div className="space-y-0.5 flex-1 min-w-0">
+                  <h3 className="text-sm sm:text-base font-black text-amber-200 tracking-tight">
+                    {AGENDA_CERRADA_MENSAJE}
+                  </h3>
+                  <p className="text-xs text-amber-300/80">
+                    Las reservas online y la toma de turnos se encuentran temporalmente pausadas.
+                  </p>
+                </div>
+              </div>
+            )}
             {/* Header Compacto App */}
             <div className="text-center space-y-0.5 pb-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400 flex items-center justify-center gap-1.5">
@@ -1394,9 +1433,9 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
                     </div>
                     <div className="text-xs sm:text-sm font-extrabold text-white truncate">
                       {selectedSlot
-                        ? `${selectedDate} • ${selectedSlot.startTime} a ${selectedSlot.endTime} hs`
+                        ? `${formatDateToAR(selectedDate)} • ${selectedSlot.startTime} a ${selectedSlot.endTime} hs`
                         : selectedDate
-                        ? `${selectedDate} • Seleccioná un horario`
+                        ? `${formatDateToAR(selectedDate)} • Seleccioná un horario`
                         : 'Elegir día y bloque horario'}
                     </div>
                   </div>
@@ -1745,7 +1784,7 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
                     {vehicleSummaryDisplay}
                   </div>
                   <div className="text-[11px] font-semibold text-cyan-400 truncate max-w-[170px]">
-                    {selectedSlot ? `${selectedDate} (${selectedSlot.startTime} hs)` : 'Sin turno elegido'}
+                    {selectedSlot ? `${formatDateToAR(selectedDate)} (${selectedSlot.startTime} hs)` : 'Sin turno elegido'}
                   </div>
                 </div>
               </div>
@@ -1753,22 +1792,31 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
               {/* Botón de Acción Dinámico con Efecto Shimmer y Microinteracción */}
               <motion.button
                 type="button"
-                disabled={submitting}
-                whileHover={!submitting ? { scale: 1.02 } : undefined}
-                whileTap={!submitting ? { scale: 0.98 } : undefined}
+                disabled={submitting || AGENDA_CERRADA || !selectedSlot}
+                whileHover={!submitting && !AGENDA_CERRADA && selectedSlot ? { scale: 1.02 } : undefined}
+                whileTap={!submitting && !AGENDA_CERRADA && selectedSlot ? { scale: 0.98 } : undefined}
                 onClick={handleSubmitBooking}
                 className={`w-full py-3.5 px-4 rounded-xl font-black text-sm tracking-wide transition-all duration-200 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-lg relative overflow-hidden ${
-                  paymentMethod === 'MERCADO_PAGO'
+                  AGENDA_CERRADA
+                    ? 'bg-slate-900 border border-amber-500/30 text-amber-300 cursor-not-allowed opacity-60 shadow-none'
+                    : paymentMethod === 'MERCADO_PAGO'
                     ? 'bg-gradient-to-r from-[#009EE3] via-sky-500 to-cyan-500 text-white shadow-[#009EE3]/25'
                     : 'bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-slate-950 shadow-emerald-500/25'
                 }`}
               >
                 {/* Haz de luz animado (Shimmer beam) */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                  <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg] animate-shimmer-sweep" />
-                </div>
+                {!AGENDA_CERRADA && (
+                  <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                    <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg] animate-shimmer-sweep" />
+                  </div>
+                )}
 
-                {submitting ? (
+                {AGENDA_CERRADA ? (
+                  <>
+                    <AlertCircle className="w-4 h-4 text-amber-400" />
+                    <span>Agenda cerrada temporalmente</span>
+                  </>
+                ) : submitting ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     <span>
