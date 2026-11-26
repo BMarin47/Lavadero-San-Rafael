@@ -399,24 +399,19 @@ export interface SlotAvailability {
   isAvailable: boolean;
 }
 
-export const AGENDA_CERRADA = true;
-export const AGENDA_CERRADA_MENSAJE =
-  'Agenda cerrada temporalmente por vacaciones / ausencia. Volvemos pronto.';
+export const AGENDA_CERRADA = false;
+export const AGENDA_CERRADA_MENSAJE = '';
 
 export const MAX_CAPACITY_PER_SLOT = 1;
 
-export const BLOCKED_BOOKING_DATES: readonly string[] = [
-  '2026-11-12', // Jueves 12 de noviembre de 2026
-];
+export const BLOCKED_BOOKING_DATES: readonly string[] = [];
 
 export function isBlockedBookingDate(dateString: string): boolean {
-  if (AGENDA_CERRADA) return true;
   if (!dateString) return false;
   return BLOCKED_BOOKING_DATES.includes(dateString.trim());
 }
 
 export function isAllowedBookingDate(dateString: string): boolean {
-  if (AGENDA_CERRADA) return false;
   if (!dateString) return false;
   const trimmed = dateString.trim();
   const parts = trimmed.split('-').map(Number);

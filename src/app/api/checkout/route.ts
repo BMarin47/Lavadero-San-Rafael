@@ -7,8 +7,6 @@ import {
   PLANS_PRICES,
   VEHICLE_CHECKOUT_TITLES,
   BRAND_CONFIG,
-  AGENDA_CERRADA,
-  AGENDA_CERRADA_MENSAJE,
 } from '@/lib/config';
 
 export async function POST(request: Request) {
@@ -22,13 +20,6 @@ export async function POST(request: Request) {
       nombre_cliente,
       userEmail,
     } = body;
-
-    if (!planCode && AGENDA_CERRADA) {
-      return NextResponse.json(
-        { error: AGENDA_CERRADA_MENSAJE },
-        { status: 403 }
-      );
-    }
 
     if (!categoria) {
       return NextResponse.json(
