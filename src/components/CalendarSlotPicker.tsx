@@ -145,38 +145,47 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
     });
   }, [slots, vehicleType, selectedDate]);
 
-  // Mostrar exclusivamente las fechas habilitadas en diciembre 2026 (2026-12-05, 2026-12-07 y 2026-12-08)
-  // usando America/Argentina/Mendoza (UTC-3) para evitar desfases de un día.
+  // Generar los días del calendario cubriendo las fechas permitidas (2026-12-05, 2026-12-07, 2026-12-08)
+  // y mostrar todos los demás días como deshabilitados ("Ocupado", o "Cerrado" los domingos),
+  // respetando America/Argentina/Mendoza (UTC-3) para evitar desfases de un día.
   const nextDays = React.useMemo(() => {
     const todayArg = getArgentinaDateString();
+    const [startY, startM, startD] = todayArg.split('-').map(Number);
+    const startUtcNoon = Date.UTC(startY, startM - 1, startD, 15, 0, 0); // 12:00 en Mendoza (UTC-3)
+
+    const lastAllowed =
+      ALLOWED_BOOKING_DATES[ALLOWED_BOOKING_DATES.length - 1] || '2026-12-08';
+    const [endY, endM, endD] = lastAllowed.split('-').map(Number);
+    const minEndUtcNoon = Date.UTC(endY, endM - 1, endD, 15, 0, 0);
+
+    const diffDays =
+      Math.ceil((minEndUtcNoon - startUtcNoon) / (1000 * 60 * 60 * 24)) + 1;
+    const totalDays = Math.max(9, diffDays);
+
     const weekdayFormatter = new Intl.DateTimeFormat('es-AR', {
       weekday: 'short',
       timeZone: ARGENTINA_TIMEZONE,
     });
-    const monthFormatter = new Intl.DateTimeFormat('es-AR', {
-      month: 'short',
-      timeZone: ARGENTINA_TIMEZONE,
-    });
 
-    return ALLOWED_BOOKING_DATES.map((dateString) => {
+    const days = [];
+    for (let i = 0; i < totalDays; i++) {
+      const currentDate = new Date(startUtcNoon + i * 24 * 60 * 60 * 1000);
+      const dateString = getArgentinaDateString(currentDate);
       const dayNumber = Number(dateString.split('-')[2]);
-      const argNoon = new Date(`${dateString}T12:00:00-03:00`);
-      const dayName = weekdayFormatter.format(argNoon).replace('.', '');
-      const monthName = monthFormatter.format(argNoon).replace('.', '');
-      const isPastDay = dateString < todayArg;
-      const isOpenDay = !isPastDay && isAllowedBookingDate(dateString);
-      const isDisabled = !isOpenDay;
+      const dayOfWeek = getDayOfWeekInArgentina(dateString);
+      const isSunday = dayOfWeek === 0;
+      const isDisabled = shouldDisableDate(dateString);
 
-      return {
+      days.push({
         dateString,
-        dayName,
+        dayName: weekdayFormatter.format(currentDate).replace('.', ''),
         dayNumber,
-        monthName,
-        isPastDay,
-        isOpen: isOpenDay,
+        isSunday,
+        isOpen: !isDisabled,
         isDisabled,
-      };
-    });
+      });
+    }
+    return days;
   }, []);
 
   // Consultar disponibilidad al cambiar de fecha o categoría de vehículo
@@ -301,10 +310,10 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
               <Calendar className="w-3 h-3 text-cyan-400" />
               <span>Días Disponibles</span>
             </span>
-            <span className="text-[10px] text-slate-500">Diciembre 2026</span>
+            <span className="text-[10px] text-slate-500">Deslizá ↔</span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pb-1 pt-0.5">
+          <div className="flex gap-2 overflow-x-auto pb-1.5 pt-0.5 no-scrollbar snap-x -mx-0.5 px-0.5">
             {nextDays.map((d) => {
               const isDisabled = d.isDisabled;
               const isSelected = !isDisabled && selectedDate === d.dateString;
@@ -319,7 +328,7 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                   whileHover={!isButtonDisabled ? { scale: 1.05, y: -2 } : undefined}
                   whileTap={!isButtonDisabled ? { scale: 0.95 } : undefined}
                   onClick={() => handleDaySelect(d.dateString, isDisabled)}
-                  className={`py-2 px-1.5 rounded-xl border text-center transition-colors duration-200 ${
+                  className={`min-w-[58px] py-2 px-1.5 rounded-xl border text-center transition-colors duration-200 shrink-0 snap-start ${
                     isSelected
                       ? 'border-cyan-400 bg-gradient-to-b from-cyan-500/25 to-blue-600/15 text-white ring-1 ring-cyan-400/50 shadow-md shadow-cyan-500/20 cursor-pointer disabled:cursor-wait'
                       : isDisabled
@@ -332,8 +341,8 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                   <div className="text-[9px] uppercase font-bold text-slate-400">
                     {d.dayName}
                   </div>
-                  <div className={`text-base font-black my-0.5 leading-tight ${isDisabled ? 'text-slate-500' : 'text-white'}`}>
-                    {d.dayNumber} <span className="text-[10px] font-bold uppercase text-slate-400">{d.monthName}</span>
+                  <div className={`text-base font-black my-0.5 ${isDisabled ? 'text-slate-500' : 'text-white'}`}>
+                    {d.dayNumber}
                   </div>
                   <div
                     className={`text-[8px] font-bold uppercase tracking-wider py-0.5 rounded-md flex items-center justify-center gap-0.5 ${
@@ -349,10 +358,10 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                         <Loader2 className="w-2.5 h-2.5 animate-spin text-cyan-300" />
                         <span>...</span>
                       </>
-                    ) : d.isPastDay ? (
-                      'Finalizado'
-                    ) : !d.isOpen ? (
+                    ) : d.isSunday ? (
                       'Cerrado'
+                    ) : isDisabled ? (
+                      'Ocupado'
                     ) : (
                       'Abierto'
                     )}
@@ -545,7 +554,7 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
           <span className="text-[11px] text-slate-400 font-medium">San Rafael, Mendoza</span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
           {nextDays.map((d) => {
             const isDisabled = d.isDisabled;
             const isSelected = !isDisabled && selectedDate === d.dateString;
@@ -574,7 +583,7 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                   {d.dayName}
                 </div>
                 <div className={`text-xl font-black my-1 ${isDisabled ? 'text-slate-500' : 'text-white'}`}>
-                  {d.dayNumber} <span className="text-xs font-bold uppercase text-slate-400">{d.monthName}</span>
+                  {d.dayNumber}
                 </div>
                 <div
                   className={`text-[9px] font-bold uppercase tracking-wider py-0.5 rounded-md flex items-center justify-center gap-1 ${
@@ -590,10 +599,10 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                       <Loader2 className="w-3 h-3 animate-spin text-cyan-300" />
                       <span>Cargando</span>
                     </>
-                  ) : d.isPastDay ? (
-                    'Finalizado'
-                  ) : !d.isOpen ? (
+                  ) : d.isSunday ? (
                     'Cerrado'
+                  ) : isDisabled ? (
+                    'Ocupado'
                   ) : (
                     'Abierto'
                   )}
