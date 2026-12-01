@@ -15,10 +15,12 @@ import {
   VEHICLE_CONFIG,
 } from '@/components/VehicleSelector';
 import {
+  ALLOWED_BOOKING_DATES_MESSAGE,
   BRAND_CONFIG,
   calculateBookingPrice,
   formatDateToAR,
   getAllowedSlotsForVehicle,
+  getArgentinaDateString,
   normalizeVehicleType,
 } from '@/lib/config';
 import { BookingFormValidationSchema } from '@/lib/validations/booking.schema';
@@ -117,14 +119,8 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
   const homeDelivery = false;
   const deliveryAddress = '';
 
-  // Estado de Fecha y Turno Horario
-  const todayStr = useMemo(() => {
-    const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
-  }, []);
+  // Estado de Fecha y Turno Horario (en zona horaria America/Argentina/Mendoza, UTC-3)
+  const todayStr = useMemo(() => getArgentinaDateString(), []);
 
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [selectedSlot, setSelectedSlot] = useState<{
@@ -413,6 +409,12 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
       return;
     }
 
+    if (shouldDisableDate(selectedDate)) {
+      setOpenSection('datetime');
+      showToast('Fecha no disponible', ALLOWED_BOOKING_DATES_MESSAGE, 'warning');
+      return;
+    }
+
     if (isSlotPast(selectedSlot.startTime, selectedDate)) {
       setOpenSection('datetime');
       showToast('Horario no disponible', 'El horario seleccionado ya ha transcurrido. Por favor seleccioná un turno vigente.', 'warning');
@@ -444,8 +446,13 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
     });
 
     if (!validationResult.success) {
-      setOpenSection('contact');
       const firstIssue = validationResult.error.issues[0];
+      const firstPath = firstIssue?.path?.[0];
+      if (firstPath === 'selectedDate' || firstPath === 'selectedSlot') {
+        setOpenSection('datetime');
+      } else {
+        setOpenSection('contact');
+      }
       showToast('Datos inválidos', firstIssue?.message || 'Por favor revisá los datos ingresados.', 'warning');
       return;
     }

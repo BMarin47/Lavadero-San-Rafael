@@ -3,12 +3,17 @@ import { EmailService } from '@/lib/services/email.service';
 import { resolveVehicleDisplayName } from '@/lib/services/booking.service';
 import { ScheduleService, normalizeVehicleType, areTimeSlotsOverlapping } from '@/lib/services/schedule.service';
 import {
+  AllowedBookingDateSchema,
   VehicleCategorySchema,
   sanitizePlainText,
   sanitizeEmailInput,
   formatWhatsAppArgPhone,
 } from '@/lib/validations/booking.schema';
-import { BRAND_CONFIG, calculateBookingPrice } from '@/lib/config';
+import {
+  ALLOWED_BOOKING_DATES_MESSAGE,
+  BRAND_CONFIG,
+  calculateBookingPrice,
+} from '@/lib/config';
 import { createClient } from '@/utils/supabase/server';
 import { parseArgentinaAppointmentDate } from '@/lib/services/reminder.service';
 import { Pool } from 'pg';
@@ -147,10 +152,21 @@ export async function POST(request: Request) {
       body.indicaciones || body.notes
         ? sanitizePlainText(body.indicaciones || body.notes, 300)
         : null;
-    const bookingDate = sanitizePlainText(
-      body.date || body.appointmentDate || new Date().toISOString().split('T')[0],
+    const rawBookingDate = sanitizePlainText(
+      body.date || body.appointmentDate || '',
       20
     );
+    const dateValidation = AllowedBookingDateSchema.safeParse(rawBookingDate);
+    if (!dateValidation.success) {
+      return NextResponse.json(
+        {
+          error:
+            dateValidation.error.issues[0]?.message || ALLOWED_BOOKING_DATES_MESSAGE,
+        },
+        { status: 400 }
+      );
+    }
+    const bookingDate = dateValidation.data;
     const bookingTime = sanitizePlainText(
       body.time || (body.startTime ? `${body.startTime} a ${body.endTime} hs` : 'Por coordinar'),
       40

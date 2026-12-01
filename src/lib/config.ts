@@ -402,6 +402,61 @@ export interface SlotAvailability {
 export const AGENDA_CERRADA = false;
 export const AGENDA_CERRADA_MENSAJE = '';
 
+export const ARGENTINA_TIMEZONE = 'America/Argentina/Mendoza';
+export const ARGENTINA_OFFSET = '-03:00';
+
+export const ALLOWED_BOOKING_DATES: readonly string[] = [
+  '2026-12-05', // Sábado 5 de diciembre de 2026
+  '2026-12-07', // Lunes 7 de diciembre de 2026
+  '2026-12-08', // Martes 8 de diciembre de 2026
+] as const;
+
+export const ALLOWED_BOOKING_DATES_MESSAGE =
+  'Solo se permiten reservas para las fechas habilitadas: Sábado 5, Lunes 7 y Martes 8 de diciembre de 2026.';
+
+/**
+ * Devuelve la fecha actual (o de un Date dado) en formato YYYY-MM-DD
+ * respetando estrictamente la zona horaria America/Argentina/Mendoza (UTC-3).
+ */
+export function getArgentinaDateString(date: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: ARGENTINA_TIMEZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+}
+
+/**
+ * Devuelve los minutos transcurridos del día en hora local de America/Argentina/Mendoza (UTC-3).
+ */
+export function getArgentinaMinutesOfDay(date: Date = new Date()): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: ARGENTINA_TIMEZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+
+  const rawHour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+  const hour = rawHour === 24 ? 0 : rawHour;
+  const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+  return hour * 60 + minute;
+}
+
+/**
+ * Obtiene el día de la semana (0 = Domingo ... 6 = Sábado) en Argentina (UTC-3)
+ * usando mediodía local (-03:00) para evitar desfases de un día.
+ */
+export function getDayOfWeekInArgentina(dateString: string): number | undefined {
+  if (!dateString) return undefined;
+  const trimmed = dateString.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return undefined;
+  const dateObj = new Date(`${trimmed}T12:00:00${ARGENTINA_OFFSET}`);
+  if (isNaN(dateObj.getTime())) return undefined;
+  return dateObj.getUTCDay();
+}
+
 export const MAX_CAPACITY_PER_SLOT = 1;
 
 export const BLOCKED_BOOKING_DATES: readonly string[] = [];
@@ -414,12 +469,8 @@ export function isBlockedBookingDate(dateString: string): boolean {
 export function isAllowedBookingDate(dateString: string): boolean {
   if (!dateString) return false;
   const trimmed = dateString.trim();
-  const parts = trimmed.split('-').map(Number);
-  if (parts.length === 3 && !parts.some(isNaN)) {
-    const dateObj = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
-    if (dateObj.getUTCDay() === 0) return false;
-  }
-  return !isBlockedBookingDate(trimmed);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return false;
+  return ALLOWED_BOOKING_DATES.includes(trimmed) && !isBlockedBookingDate(trimmed);
 }
 
 /**
@@ -679,10 +730,7 @@ export function resolveVehicleDisplayName(
 export function formatDateToAR(dateInput?: string | Date | null): string {
   if (!dateInput) return '';
   if (dateInput instanceof Date) {
-    const day = String(dateInput.getDate()).padStart(2, '0');
-    const month = String(dateInput.getMonth() + 1).padStart(2, '0');
-    const year = dateInput.getFullYear();
-    return `${day}-${month}-${year}`;
+    return getArgentinaDateString(dateInput).split('-').reverse().join('-');
   }
   const clean = String(dateInput).trim();
   // Formato YYYY-MM-DD

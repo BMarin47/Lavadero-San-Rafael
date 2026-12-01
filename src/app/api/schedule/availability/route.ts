@@ -5,6 +5,10 @@ import {
   isAllowedBookingDate,
   MAX_CAPACITY_PER_SLOT,
 } from '@/lib/services/schedule.service';
+import {
+  ALLOWED_BOOKING_DATES_MESSAGE,
+  getDayOfWeekInArgentina,
+} from '@/lib/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,22 +43,20 @@ export async function GET(request: NextRequest) {
       error?.message || error
     );
 
-    const parts = dateParam.split('-').map(Number);
-    const dateObj = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
-    const dayOfWeek = dateObj.getUTCDay();
-
-    if (dayOfWeek === 0) {
+    if (!isAllowedBookingDate(dateParam)) {
       return NextResponse.json({
         isOpen: false,
-        reasonClosed: 'El lavadero permanece cerrado los días domingos.',
+        reasonClosed: ALLOWED_BOOKING_DATES_MESSAGE,
         slots: [],
       });
     }
 
-    if (!isAllowedBookingDate(dateParam)) {
+    const dayOfWeek = getDayOfWeekInArgentina(dateParam);
+
+    if (dayOfWeek === 0 || dayOfWeek === undefined) {
       return NextResponse.json({
         isOpen: false,
-        reasonClosed: 'El lavadero permanece cerrado en esta fecha.',
+        reasonClosed: 'El lavadero permanece cerrado los días domingos.',
         slots: [],
       });
     }

@@ -10,10 +10,12 @@ import { createClient } from '@/utils/supabase/server';
 import { Pool } from 'pg';
 import { prisma } from '@/lib/prisma';
 import {
+  AllowedBookingDateSchema,
   sanitizePlainText,
   sanitizeEmailInput,
   formatWhatsAppArgPhone,
 } from '@/lib/validations/booking.schema';
+import { ALLOWED_BOOKING_DATES_MESSAGE } from '@/lib/config';
 
 
 export async function GET() {
@@ -97,6 +99,18 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+
+    const dateValidation = AllowedBookingDateSchema.safeParse(body.appointmentDate);
+    if (!dateValidation.success) {
+      return NextResponse.json(
+        {
+          error:
+            dateValidation.error.issues[0]?.message || ALLOWED_BOOKING_DATES_MESSAGE,
+        },
+        { status: 400 }
+      );
+    }
+    body.appointmentDate = dateValidation.data;
 
     const appBaseUrl =
       process.env.NEXT_PUBLIC_APP_URL ||

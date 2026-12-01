@@ -11,6 +11,8 @@ import {
   BRAND_CONFIG,
   formatDateToAR,
   VehicleCategoryType,
+  isAllowedBookingDate,
+  ALLOWED_BOOKING_DATES_MESSAGE,
 } from '@/lib/config';
 
 export { BASE_PRICES, VEHICLE_TYPE_LABELS };
@@ -214,6 +216,10 @@ export function generateWhatsAppCancellationUrl(params: {
 export class BookingService {
   static async createBooking(dto: CreateBookingDTO, appBaseUrl: string) {
     const normalizedVehicleType = normalizeVehicleType(dto.vehicleType);
+
+    if (!isAllowedBookingDate(dto.appointmentDate)) {
+      throw new Error(ALLOWED_BOOKING_DATES_MESSAGE);
+    }
 
     // 1. Validar disponibilidad del horario y que no sea feriado ni domingo
     const availability = await ScheduleService.getAvailability(

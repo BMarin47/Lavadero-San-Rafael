@@ -4,10 +4,23 @@ import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import {
   VEHICLE_CATEGORIES_CONFIG,
   calculateEndTimeFromMinutes,
+  ALLOWED_BOOKING_DATES,
+  ALLOWED_BOOKING_DATES_MESSAGE,
+  BLOCKED_BOOKING_DATES,
+  isBlockedBookingDate,
+  isAllowedBookingDate,
+  getDayOfWeekInArgentina,
 } from '@/lib/config';
 import type { VehicleCategoryType } from '@/lib/config';
 
 export type { VehicleCategoryType };
+export {
+  ALLOWED_BOOKING_DATES,
+  ALLOWED_BOOKING_DATES_MESSAGE,
+  BLOCKED_BOOKING_DATES,
+  isBlockedBookingDate,
+  isAllowedBookingDate,
+};
 
 export interface SlotAvailability {
   startTime: string;
@@ -19,24 +32,6 @@ export interface SlotAvailability {
 }
 
 export const MAX_CAPACITY_PER_SLOT = 1;
-
-export const BLOCKED_BOOKING_DATES: readonly string[] = [];
-
-export function isBlockedBookingDate(dateString: string): boolean {
-  if (!dateString) return false;
-  return BLOCKED_BOOKING_DATES.includes(dateString.trim());
-}
-
-export function isAllowedBookingDate(dateString: string): boolean {
-  if (!dateString) return false;
-  const trimmed = dateString.trim();
-  const parts = trimmed.split('-').map(Number);
-  if (parts.length === 3 && !parts.some(isNaN)) {
-    const dateObj = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
-    if (dateObj.getUTCDay() === 0) return false;
-  }
-  return !isBlockedBookingDate(trimmed);
-}
 
 /**
  * Genera dinámicamente bloques horarios calculando la hora de fin mediante:
@@ -286,14 +281,30 @@ export class ScheduleService {
     reasonClosed?: string;
     slots: SlotAvailability[];
   }> {
-    // Parsear fecha considerando huso horario de San Rafael Mendoza (UTC-3)
-    const parts = dateString.split('-').map(Number);
-    // Usamos fecha UTC al mediodía para determinar con certeza el día de la semana sin sesgos de zona horaria
-    const dateObj = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
-    const dayOfWeek = dateObj.getUTCDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+    const trimmedDate = (dateString || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmedDate)) {
+      return {
+        isOpen: false,
+        reasonClosed: 'Fecha inválida. Use formato YYYY-MM-DD.',
+        slots: [],
+      };
+    }
+
+    // 0. Validación estricta: solo fechas explícitamente habilitadas (2026-12-05, 2026-12-07, 2026-12-08)
+    if (!isAllowedBookingDate(trimmedDate)) {
+      return {
+        isOpen: false,
+        reasonClosed: ALLOWED_BOOKING_DATES_MESSAGE,
+        slots: [],
+      };
+    }
+
+    // Parsear fecha considerando huso horario de San Rafael, Mendoza (America/Argentina/Mendoza, UTC-3)
+    const parts = trimmedDate.split('-').map(Number);
+    const dayOfWeek = getDayOfWeekInArgentina(trimmedDate); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
 
     // 1. Domingos siempre cerrado
-    if (dayOfWeek === 0) {
+    if (dayOfWeek === 0 || dayOfWeek === undefined) {
       return {
         isOpen: false,
         reasonClosed: 'El lavadero permanece cerrado los días domingos.',
@@ -301,8 +312,8 @@ export class ScheduleService {
       };
     }
 
-    // 1.b Bloqueo específico por fecha exacta (ej: Jueves 12 de Noviembre de 2026)
-    if (isBlockedBookingDate(dateString)) {
+    // 1.b Bloqueo específico por fecha exacta
+    if (isBlockedBookingDate(trimmedDate)) {
       return {
         isOpen: false,
         reasonClosed: 'El lavadero permanece cerrado en esta fecha.',
@@ -310,21 +321,25 @@ export class ScheduleService {
       };
     }
 
-    // 2. Comprobar feriados nacionales y provinciales de Mendoza (con fallback silencioso si falla DB)
-    try {
-      const holidayCheck = await HolidayService.isHoliday(dateString);
-      if (holidayCheck.isHoliday) {
-        return {
-          isOpen: false,
-          reasonClosed: `Cerrado por Feriado: ${holidayCheck.reason}`,
-          slots: [],
-        };
+    // 2. Comprobar feriados nacionales y provinciales de Mendoza (con fallback silencioso si falla DB).
+    // Si la fecha fue habilitada explícitamente en ALLOWED_BOOKING_DATES (ej. 2026-12-07 / 2026-12-08),
+    // omitimos el bloqueo automático por feriado para respetar la apertura especial del lavadero.
+    if (!ALLOWED_BOOKING_DATES.includes(trimmedDate)) {
+      try {
+        const holidayCheck = await HolidayService.isHoliday(trimmedDate);
+        if (holidayCheck.isHoliday) {
+          return {
+            isOpen: false,
+            reasonClosed: `Cerrado por Feriado: ${holidayCheck.reason}`,
+            slots: [],
+          };
+        }
+      } catch (holidayErr: any) {
+        console.warn(
+          `[ScheduleService] Omitiendo chequeo de feriado por error de conexión (${trimmedDate}):`,
+          holidayErr?.message || holidayErr
+        );
       }
-    } catch (holidayErr: any) {
-      console.warn(
-        `[ScheduleService] Omitiendo chequeo de feriado por error de conexión (${dateString}):`,
-        holidayErr?.message || holidayErr
-      );
     }
 
     // 3. Obtener bloques según tipo de vehículo y día (L-V o Sábado)
@@ -374,12 +389,12 @@ export class ScheduleService {
             sb
               .from('bookings')
               .select('id, time, status')
-              .eq('date', dateString)
+              .eq('date', trimmedDate)
               .not('status', 'in', '("cancelado","cancelled","rechazado","CANCELLED","REJECTED")'),
             sb
               .from('turnos')
               .select('id, time, estado')
-              .eq('date', dateString)
+              .eq('date', trimmedDate)
               .not('estado', 'in', '("cancelado","cancelled","rechazado","CANCELLED","REJECTED")'),
           ]);
 
@@ -433,7 +448,7 @@ export class ScheduleService {
         const activeBookings = await withDbTimeout(
           prisma.booking.findMany({
             where: {
-              date: dateString,
+              date: trimmedDate,
               NOT: {
                 status: {
                   in: ['cancelado', 'cancelled', 'rechazado', 'CANCELLED', 'REJECTED'],

@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { normalizeVehicleType, VehicleCategoryType } from '@/lib/config';
+import {
+  normalizeVehicleType,
+  VehicleCategoryType,
+  isAllowedBookingDate,
+  ALLOWED_BOOKING_DATES_MESSAGE,
+} from '@/lib/config';
 
 export const VEHICLE_TYPE_VALUES = [
   'CAR',
@@ -160,12 +165,18 @@ export const VehicleCategorySchema = z
   .min(1, 'Seleccioná una categoría de vehículo.')
   .transform((val): VehicleCategoryType => normalizeVehicleType(val));
 
+export const AllowedBookingDateSchema = z
+  .string()
+  .trim()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Por favor seleccioná una fecha válida (YYYY-MM-DD).')
+  .refine((date) => isAllowedBookingDate(date), {
+    message: ALLOWED_BOOKING_DATES_MESSAGE,
+  });
+
 export const BookingFormValidationSchema = z
   .object({
     vehicleType: VehicleTypeEnumSchema,
-    selectedDate: z
-      .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Por favor seleccioná una fecha válida (YYYY-MM-DD).'),
+    selectedDate: AllowedBookingDateSchema,
     selectedSlot: z.object(
       {
         startTime: z.string().regex(/^\d{2}:\d{2}$/, 'Seleccioná un horario de inicio válido.'),
