@@ -7,6 +7,8 @@ import {
 import { MercadoPagoService } from './mercadopago.service';
 import {
   BASE_PRICES,
+  PLANS_PRICES,
+  calculateBookingPrice,
   VEHICLE_TYPE_LABELS,
   BRAND_CONFIG,
   formatDateToAR,
@@ -294,7 +296,7 @@ export class BookingService {
 
       let isCoveredBySubscription = false;
       let subscriptionId: string | null = null;
-      let finalPrice = BASE_PRICES[normalizedVehicleType] || 23500;
+      let finalPrice = calculateBookingPrice(normalizedVehicleType, dto.paymentMethod);
       let serviceDescription = `Lavado Completo (${VEHICLE_TYPE_LABELS[normalizedVehicleType] || normalizedVehicleType})`;
 
       // d. Manejo de Suscripciones
@@ -329,7 +331,9 @@ export class BookingService {
           });
 
           if (plan) {
-            finalPrice = plan.monthlyPrice;
+            finalPrice =
+              PLANS_PRICES[dto.subscriptionPlanCode]?.[normalizedVehicleType] ??
+              plan.monthlyPrice;
             const periodStart = new Date();
             const periodEnd = new Date();
             periodEnd.setMonth(periodEnd.getMonth() + 1);

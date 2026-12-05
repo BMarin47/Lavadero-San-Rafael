@@ -41,11 +41,11 @@ export async function POST(request: Request) {
       PLANS_PRICES[normalizedPlan]
     ) {
       const planPrices = PLANS_PRICES[normalizedPlan];
-      verifiedPrice = planPrices[catUpper] || planPrices.CAR || 39500;
+      verifiedPrice = planPrices[catUpper] ?? planPrices.CAR;
     } else if (BASE_PRICES[catUpper]) {
       verifiedPrice = BASE_PRICES[catUpper];
     } else {
-      verifiedPrice = BASE_PRICES.CAR || 23500;
+      verifiedPrice = BASE_PRICES.CAR;
     }
 
     const token =

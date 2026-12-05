@@ -9,12 +9,12 @@ async function main() {
   await prisma.subscriptionPlan.deleteMany();
 
   const plans = [
-    // --- AUTOS (Base $23.500) ---
+    // --- AUTOS (Base $25.000) ---
     {
       code: 'PLATA',
       name: 'Plan Plata',
       vehicleType: 'CAR',
-      monthlyPrice: 39500,
+      monthlyPrice: 41000,
       washesPerMonth: 2,
       includesQuickWax: true,
       includesPlasticHydration: false,
@@ -26,7 +26,7 @@ async function main() {
       code: 'ORO',
       name: 'Plan Oro',
       vehicleType: 'CAR',
-      monthlyPrice: 57500,
+      monthlyPrice: 59000,
       washesPerMonth: 3,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -38,7 +38,7 @@ async function main() {
       code: 'PLATINO',
       name: 'Plan Platino',
       vehicleType: 'CAR',
-      monthlyPrice: 76500,
+      monthlyPrice: 78000,
       washesPerMonth: 4,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -47,12 +47,12 @@ async function main() {
       benefitsDescription: '4 lavados completos al mes. Beneficios Oro + 1 limpieza profunda de tapizados + retiro y entrega a domicilio.',
     },
 
-    // --- SUV (Base $28.000) ---
+    // --- SUV (Base $29.500) ---
     {
       code: 'PLATA',
       name: 'Plan Plata',
       vehicleType: 'SUV',
-      monthlyPrice: 47000,
+      monthlyPrice: 48500,
       washesPerMonth: 2,
       includesQuickWax: true,
       includesPlasticHydration: false,
@@ -64,7 +64,7 @@ async function main() {
       code: 'ORO',
       name: 'Plan Oro',
       vehicleType: 'SUV',
-      monthlyPrice: 69000,
+      monthlyPrice: 70500,
       washesPerMonth: 3,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -76,7 +76,7 @@ async function main() {
       code: 'PLATINO',
       name: 'Plan Platino',
       vehicleType: 'SUV',
-      monthlyPrice: 91500,
+      monthlyPrice: 93000,
       washesPerMonth: 4,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -85,12 +85,12 @@ async function main() {
       benefitsDescription: '4 lavados completos al mes para SUV. Beneficios Oro + tapizados + retiro y entrega.',
     },
 
-    // --- CAMIONETAS / PICKUP (Base $33.500) ---
+    // --- CAMIONETAS / PICKUP (Base $35.000) ---
     {
       code: 'PLATA',
       name: 'Plan Plata',
       vehicleType: 'PICKUP',
-      monthlyPrice: 56500,
+      monthlyPrice: 58000,
       washesPerMonth: 2,
       includesQuickWax: true,
       includesPlasticHydration: false,
@@ -102,7 +102,7 @@ async function main() {
       code: 'ORO',
       name: 'Plan Oro',
       vehicleType: 'PICKUP',
-      monthlyPrice: 83000,
+      monthlyPrice: 84500,
       washesPerMonth: 3,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -114,7 +114,7 @@ async function main() {
       code: 'PLATINO',
       name: 'Plan Platino',
       vehicleType: 'PICKUP',
-      monthlyPrice: 110500,
+      monthlyPrice: 112000,
       washesPerMonth: 4,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -123,12 +123,12 @@ async function main() {
       benefitsDescription: '4 lavados completos al mes para Camionetas. Beneficios Oro + tapizados + retiro y entrega.',
     },
 
-    // --- CAMIONETA GRANDE / LARGE_PICKUP (Base $39.500) ---
+    // --- CAMIONETA GRANDE / LARGE_PICKUP (Base $41.000) ---
     {
       code: 'PLATA',
       name: 'Plan Plata',
       vehicleType: 'LARGE_PICKUP',
-      monthlyPrice: 67000,
+      monthlyPrice: 68500,
       washesPerMonth: 2,
       includesQuickWax: true,
       includesPlasticHydration: false,
@@ -140,7 +140,7 @@ async function main() {
       code: 'ORO',
       name: 'Plan Oro',
       vehicleType: 'LARGE_PICKUP',
-      monthlyPrice: 98500,
+      monthlyPrice: 100000,
       washesPerMonth: 3,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -152,7 +152,7 @@ async function main() {
       code: 'PLATINO',
       name: 'Plan Platino',
       vehicleType: 'LARGE_PICKUP',
-      monthlyPrice: 130500,
+      monthlyPrice: 132000,
       washesPerMonth: 4,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -161,12 +161,12 @@ async function main() {
       benefitsDescription: '4 lavados completos al mes para Camioneta Grande. Beneficios Oro + tapizados + retiro y entrega.',
     },
 
-    // --- TRAFIC / UTILITARIO / UTILITY (Base $46.500) ---
+    // --- TRAFIC / UTILITARIO / UTILITY (Base $48.000) ---
     {
       code: 'PLATA',
       name: 'Plan Plata',
       vehicleType: 'UTILITY',
-      monthlyPrice: 79000,
+      monthlyPrice: 80500,
       washesPerMonth: 2,
       includesQuickWax: true,
       includesPlasticHydration: false,
@@ -178,7 +178,7 @@ async function main() {
       code: 'ORO',
       name: 'Plan Oro',
       vehicleType: 'UTILITY',
-      monthlyPrice: 116500,
+      monthlyPrice: 118000,
       washesPerMonth: 3,
       includesQuickWax: true,
       includesPlasticHydration: true,
@@ -190,7 +190,7 @@ async function main() {
       code: 'PLATINO',
       name: 'Plan Platino',
       vehicleType: 'UTILITY',
-      monthlyPrice: 154500,
+      monthlyPrice: 156000,
       washesPerMonth: 4,
       includesQuickWax: true,
       includesPlasticHydration: true,

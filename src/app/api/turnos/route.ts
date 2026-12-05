@@ -12,6 +12,7 @@ import {
 import {
   ALLOWED_BOOKING_DATES_MESSAGE,
   BRAND_CONFIG,
+  PLANS_PRICES,
   calculateBookingPrice,
 } from '@/lib/config';
 import { createClient } from '@/utils/supabase/server';
@@ -147,7 +148,25 @@ export async function POST(request: Request) {
         : body.service_type || body.categoria || '',
       120
     );
-    const numPrice = Number(body.precio ?? body.price ?? 0);
+    const rawPaymentMethod = String(
+      body.paymentMethod || body.metodo_pago || 'MERCADO_PAGO'
+    ).toUpperCase();
+    const normalizedPaymentMethod: 'MERCADO_PAGO' | 'CASH' =
+      rawPaymentMethod === 'CASH' ||
+      rawPaymentMethod.includes('EFECTIVO') ||
+      rawPaymentMethod.includes('TRANSFER')
+        ? 'CASH'
+        : 'MERCADO_PAGO';
+    const normalizedPlan = body.planCode ? String(body.planCode).toUpperCase() : null;
+    const numPrice =
+      normalizedPlan &&
+      (normalizedPlan === 'PLATA' ||
+        normalizedPlan === 'ORO' ||
+        normalizedPlan === 'PLATINO') &&
+      PLANS_PRICES[normalizedPlan]
+        ? PLANS_PRICES[normalizedPlan][normalizedCategory] ??
+          PLANS_PRICES[normalizedPlan].CAR
+        : calculateBookingPrice(normalizedCategory, normalizedPaymentMethod);
     const notesText =
       body.indicaciones || body.notes
         ? sanitizePlainText(body.indicaciones || body.notes, 300)

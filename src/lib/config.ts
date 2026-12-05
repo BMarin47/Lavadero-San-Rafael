@@ -79,11 +79,11 @@ export interface VehicleCategoryDefinition {
 
 /**
  * Definición canónica de categorías de vehículos:
- * - Auto (CAR): 120 min (2 hs) -> $23.500
- * - SUV (SUV): 120 min (2 hs) -> $28.000
- * - Camioneta (PICKUP): 180 min (3 hs) -> $33.500
- * - Camioneta Grande (LARGE_PICKUP): 240 min (4 hs) -> $39.500
- * - Trafic / Utilitario (UTILITY): 240 min (4 hs) -> $46.500
+ * - Auto (CAR): 120 min (2 hs) -> $25.000
+ * - SUV (SUV): 120 min (2 hs) -> $29.500
+ * - Camioneta (PICKUP): 180 min (3 hs) -> $35.000
+ * - Camioneta Grande (LARGE_PICKUP): 240 min (4 hs) -> $41.000
+ * - Trafic / Utilitario (UTILITY): 240 min (4 hs) -> $48.000
  */
 export const VEHICLE_CATEGORIES_CONFIG: Record<
   VehicleCategoryType,
@@ -95,7 +95,7 @@ export const VEHICLE_CATEGORIES_CONFIG: Record<
     sublabel: 'Hatchback / Sedán',
     checkoutTitle: 'Auto (Hatchback / Sedán)',
     emailTitle: 'Auto (Hatchback / Sedán - 2 hs)',
-    price: 23500,
+    price: 25000,
     durationMinutes: 120,
     durationHours: 2,
     weekdayStartTimes: ['09:00', '11:00', '16:00', '18:00'],
@@ -107,7 +107,7 @@ export const VEHICLE_CATEGORIES_CONFIG: Record<
     sublabel: 'Cross / Monovolumen',
     checkoutTitle: 'SUV / Monovolumen',
     emailTitle: 'SUV / Monovolumen (2 hs)',
-    price: 28000,
+    price: 29500,
     durationMinutes: 120,
     durationHours: 2,
     weekdayStartTimes: ['09:00', '11:00', '16:00', '18:00'],
@@ -119,7 +119,7 @@ export const VEHICLE_CATEGORIES_CONFIG: Record<
     sublabel: 'Pick-up Estándar',
     checkoutTitle: 'Camioneta (Amarok / Hilux / Ranger)',
     emailTitle: 'Camioneta / Pick-Up Estándar (3 hs)',
-    price: 33500,
+    price: 35000,
     durationMinutes: 180,
     durationHours: 3,
     weekdayStartTimes: ['09:00', '16:00'],
@@ -131,7 +131,7 @@ export const VEHICLE_CATEGORIES_CONFIG: Record<
     sublabel: 'RAM / F-150 / Full-Size',
     checkoutTitle: 'Camioneta Grande (RAM / F-150 / Full-Size)',
     emailTitle: 'Camioneta Grande (RAM / F-150 / Full-Size - 4 hs)',
-    price: 39500,
+    price: 41000,
     durationMinutes: 240,
     durationHours: 4,
     weekdayStartTimes: ['09:00', '16:00'],
@@ -143,7 +143,7 @@ export const VEHICLE_CATEGORIES_CONFIG: Record<
     sublabel: 'Furgón / Combi / Van',
     checkoutTitle: 'Trafic / Utilitario (Furgón / Combi / Van)',
     emailTitle: 'Trafic / Utilitario (Furgón / Combi / Van - 4 hs)',
-    price: 46500,
+    price: 48000,
     durationMinutes: 240,
     durationHours: 4,
     weekdayStartTimes: ['09:00', '16:00'],
@@ -246,14 +246,14 @@ export const PLANS_CATALOG: PlanDetail[] = [
     name: 'Plan Plata',
     washes: 2,
     prices: {
-      CAR: { price: 39500, orig: VEHICLE_CATEGORIES_CONFIG.CAR.price * 2 },
-      SUV: { price: 47000, orig: VEHICLE_CATEGORIES_CONFIG.SUV.price * 2 },
-      PICKUP: { price: 56500, orig: VEHICLE_CATEGORIES_CONFIG.PICKUP.price * 2 },
+      CAR: { price: 41000, orig: VEHICLE_CATEGORIES_CONFIG.CAR.price * 2 },
+      SUV: { price: 48500, orig: VEHICLE_CATEGORIES_CONFIG.SUV.price * 2 },
+      PICKUP: { price: 58000, orig: VEHICLE_CATEGORIES_CONFIG.PICKUP.price * 2 },
       LARGE_PICKUP: {
-        price: 67000,
+        price: 68500,
         orig: VEHICLE_CATEGORIES_CONFIG.LARGE_PICKUP.price * 2,
       },
-      UTILITY: { price: 79000, orig: VEHICLE_CATEGORIES_CONFIG.UTILITY.price * 2 },
+      UTILITY: { price: 80500, orig: VEHICLE_CATEGORIES_CONFIG.UTILITY.price * 2 },
     },
     features: [
       '2 lavados completos al mes',
@@ -266,15 +266,15 @@ export const PLANS_CATALOG: PlanDetail[] = [
     name: 'Plan Oro',
     washes: 3,
     prices: {
-      CAR: { price: 57500, orig: VEHICLE_CATEGORIES_CONFIG.CAR.price * 3 },
-      SUV: { price: 69000, orig: VEHICLE_CATEGORIES_CONFIG.SUV.price * 3 },
-      PICKUP: { price: 83000, orig: VEHICLE_CATEGORIES_CONFIG.PICKUP.price * 3 },
+      CAR: { price: 59000, orig: VEHICLE_CATEGORIES_CONFIG.CAR.price * 3 },
+      SUV: { price: 70500, orig: VEHICLE_CATEGORIES_CONFIG.SUV.price * 3 },
+      PICKUP: { price: 84500, orig: VEHICLE_CATEGORIES_CONFIG.PICKUP.price * 3 },
       LARGE_PICKUP: {
-        price: 98500,
+        price: 100000,
         orig: VEHICLE_CATEGORIES_CONFIG.LARGE_PICKUP.price * 3,
       },
       UTILITY: {
-        price: 116500,
+        price: 118000,
         orig: VEHICLE_CATEGORIES_CONFIG.UTILITY.price * 3,
       },
     },
@@ -292,18 +292,18 @@ export const PLANS_CATALOG: PlanDetail[] = [
     name: 'Plan Platino VIP',
     washes: 4,
     prices: {
-      CAR: { price: 76500, orig: VEHICLE_CATEGORIES_CONFIG.CAR.price * 4 },
-      SUV: { price: 91500, orig: VEHICLE_CATEGORIES_CONFIG.SUV.price * 4 },
+      CAR: { price: 78000, orig: VEHICLE_CATEGORIES_CONFIG.CAR.price * 4 },
+      SUV: { price: 93000, orig: VEHICLE_CATEGORIES_CONFIG.SUV.price * 4 },
       PICKUP: {
-        price: 110500,
+        price: 112000,
         orig: VEHICLE_CATEGORIES_CONFIG.PICKUP.price * 4,
       },
       LARGE_PICKUP: {
-        price: 130500,
+        price: 132000,
         orig: VEHICLE_CATEGORIES_CONFIG.LARGE_PICKUP.price * 4,
       },
       UTILITY: {
-        price: 154500,
+        price: 156000,
         orig: VEHICLE_CATEGORIES_CONFIG.UTILITY.price * 4,
       },
     },
