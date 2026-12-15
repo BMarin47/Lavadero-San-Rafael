@@ -405,20 +405,14 @@ export const AGENDA_CERRADA_MENSAJE = '';
 export const ARGENTINA_TIMEZONE = 'America/Argentina/Mendoza';
 export const ARGENTINA_OFFSET = '-03:00';
 
-/**
- * AGENDA DE RESERVAS
- * - Lista VACÍA  -> agenda abierta: lunes a sábado, desde hoy hasta BOOKING_WINDOW_DAYS días,
- *   respetando domingos cerrados, feriados y BLOCKED_BOOKING_DATES.
- * - Lista CON FECHAS -> solo se aceptan esas fechas (modo "fechas especiales").
- *   Si se cargan fechas, actualizar también ALLOWED_BOOKING_DATES_MESSAGE.
- */
-export const ALLOWED_BOOKING_DATES: readonly string[] = [];
-
-/** Cuántos días hacia adelante se puede reservar con la agenda abierta */
-export const BOOKING_WINDOW_DAYS = 30;
+export const ALLOWED_BOOKING_DATES: readonly string[] = [
+  '2026-12-05', // Sábado 5 de diciembre de 2026
+  '2026-12-07', // Lunes 7 de diciembre de 2026
+  '2026-12-08', // Martes 8 de diciembre de 2026
+] as const;
 
 export const ALLOWED_BOOKING_DATES_MESSAGE =
-  'Esta fecha no está disponible. Podés reservar de lunes a sábado dentro de los próximos 30 días.';
+  'Solo se permiten reservas para las fechas habilitadas: Sábado 5, Lunes 7 y Martes 8 de diciembre de 2026.';
 
 /**
  * Devuelve la fecha actual (o de un Date dado) en formato YYYY-MM-DD
@@ -472,28 +466,11 @@ export function isBlockedBookingDate(dateString: string): boolean {
   return BLOCKED_BOOKING_DATES.includes(dateString.trim());
 }
 
-/** Suma días a una fecha YYYY-MM-DD (calculado a mediodía de Mendoza para evitar desfases). */
-export function addDaysToDateString(dateString: string, days: number): string {
-  const base = new Date(`${dateString}T12:00:00${ARGENTINA_OFFSET}`);
-  return getArgentinaDateString(new Date(base.getTime() + days * 24 * 60 * 60 * 1000));
-}
-
 export function isAllowedBookingDate(dateString: string): boolean {
   if (!dateString) return false;
   const trimmed = dateString.trim();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return false;
-  if (isBlockedBookingDate(trimmed)) return false;
-
-  // Modo "fechas especiales": solo las fechas de la lista
-  if (ALLOWED_BOOKING_DATES.length > 0) {
-    return ALLOWED_BOOKING_DATES.includes(trimmed);
-  }
-
-  // Modo "agenda abierta": lunes a sábado, desde hoy hasta BOOKING_WINDOW_DAYS
-  const dayOfWeek = getDayOfWeekInArgentina(trimmed);
-  if (dayOfWeek === undefined || dayOfWeek === 0) return false;
-  const today = getArgentinaDateString();
-  return trimmed >= today && trimmed <= addDaysToDateString(today, BOOKING_WINDOW_DAYS);
+  return ALLOWED_BOOKING_DATES.includes(trimmed) && !isBlockedBookingDate(trimmed);
 }
 
 /**
