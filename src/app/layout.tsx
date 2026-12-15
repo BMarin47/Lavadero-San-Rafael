@@ -1,7 +1,23 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { PWAInstallBanner } from '@/components/PWAInstallBanner';
 import { BRAND_CONFIG } from '@/lib/config';
+
+const fontBody = Inter({
+  subsets: ['latin'],
+  // 'optional': si la fuente no llegó a tiempo se queda la de respaldo (sin re-dibujar toda la página)
+  display: 'optional',
+  variable: '--font-body',
+});
+
+const fontDisplay = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  // 'optional': si la fuente no llegó a tiempo se queda la de respaldo (sin re-dibujar toda la página)
+  display: 'optional',
+  variable: '--font-display',
+});
 
 export const metadata: Metadata = {
   title: `${BRAND_CONFIG.name} - Detailing de Alta Gama & Lavadero Artesanal`,
@@ -28,7 +44,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#070a12',
+  themeColor: '#07111f',
 };
 
 export default function RootLayout({
@@ -37,8 +53,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className="dark">
-      <body className="antialiased min-h-screen selection:bg-cyan-500 selection:text-slate-950 bg-[#070a12] text-slate-100 font-sans">
+    <html lang="es" className={`dark ${fontBody.variable} ${fontDisplay.variable}`}>
+      <body className="antialiased min-h-screen selection:bg-brand-400 selection:text-slate-950 bg-background text-ink font-sans">
         {children}
         <PWAInstallBanner />
       </body>

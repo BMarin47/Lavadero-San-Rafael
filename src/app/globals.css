@@ -2,24 +2,188 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================================
+   TOKENS DE DISEÑO — Lavadero San Rafael
+   Única fuente de colores, tipografía, espaciados, radios y sombras.
+   Tailwind los expone como clases (ver tailwind.config.ts).
+   ===================================================================== */
 :root {
-  --background: #06090f;
-  --foreground: #f8fafc;
-  --card: #0c1222;
-  --card-hover: #111a30;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-focus: rgba(6, 182, 212, 0.6);
-  --muted: #64748b;
+  /* Colores en canales RGB ("r g b") para que Tailwind pueda aplicar transparencias: bg-brand-400/10 */
+  /* Fondo y superficies (azul noche) */
+  --background: 7 17 31; /* #07111f */
+  --foreground: 241 246 251; /* #f1f6fb */
+  --color-surface: 12 26 44; /* #0c1a2c */
+  --color-surface-raised: 17 35 57; /* #112339 */
+  --color-surface-sunken: 5 12 23; /* #050c17 */
+  --color-border: rgba(148, 197, 255, 0.12);
+  --color-border-strong: rgba(148, 197, 255, 0.24);
+
+  /* Texto (todos pasan AA sobre --background y --color-surface) */
+  --color-text: 241 246 251; /* #f1f6fb */
+  --color-text-muted: 180 195 214; /* #b4c3d6 */
+  --color-text-subtle: 143 161 184; /* #8fa1b8 */
+
+  /* Marca: celeste agua */
+  --color-brand-300: 139 230 245; /* #8be6f5 */
+  --color-brand-400: 79 214 236; /* #4fd6ec */
+  --color-brand-500: 31 186 214; /* #1fbad6 */
+  --color-brand-600: 11 147 176; /* #0b93b0 */
+  --color-brand-900: 10 52 70; /* #0a3446 */
+
+  /* Acento fuerte para llamadas a la acción */
+  --color-accent: 255 181 31; /* #ffb51f */
+  --color-accent-hover: 255 197 77; /* #ffc54d */
+  --color-accent-ink: 27 19 0; /* #1b1300 */
+
+  /* WhatsApp */
+  --color-whatsapp: 37 211 102; /* #25d366 */
+  --color-whatsapp-hover: 59 224 122; /* #3be07a */
+
+  /* Tipografía (las familias las define next/font en layout.tsx) */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', var(--font-body);
+  --text-display: clamp(2.25rem, 1.4rem + 4.2vw, 4.25rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --text-h3: 1.25rem;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+
+  /* Espaciados y contenedor */
+  --space-gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --space-section: clamp(4rem, 2.8rem + 5vw, 7rem);
+  --container-max: 72rem;
+
+  /* Radios y sombras */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px -2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 200ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  color: var(--foreground);
-  background-color: var(--background);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: rgb(var(--foreground));
+  background-color: rgb(var(--background));
+  font-family: var(--font-body);
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
-  letter-spacing: -0.015em;
+  text-rendering: optimizeLegibility;
 }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Foco visible y consistente en todo el sitio (teclado) */
+:focus-visible {
+  outline: 2px solid rgb(var(--color-brand-400));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-gutter);
+  }
+
+  .section {
+    padding-block: var(--space-section);
+  }
+
+  /* Secciones bajo el pliegue: el navegador no las calcula hasta que se acercan a la pantalla */
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-brand-400;
+  }
+
+  /* Botones */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-ui px-6 py-3.5 text-base font-semibold leading-none
+      transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-out
+      active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer select-none;
+    min-height: 3rem;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-accent-ink shadow-soft hover:bg-accent-hover hover:-translate-y-0.5;
+  }
+  .btn-whatsapp {
+    @apply btn bg-whatsapp text-[#05290f] shadow-soft hover:bg-whatsapp-hover hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn border border-line-strong bg-white/[0.04] text-ink hover:border-brand-400 hover:bg-white/[0.08];
+  }
+  .btn-light {
+    @apply btn bg-white text-slate-900 shadow-soft hover:bg-slate-100;
+  }
+
+  /* Tarjetas */
+  .card {
+    @apply rounded-ui-lg border border-line bg-surface shadow-soft-sm;
+  }
+  .card-hover {
+    @apply transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-soft;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-ink-muted;
+  }
+}
+
+/* Animación sutil al aparecer en pantalla (ver components/landing/Reveal.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Sin JavaScript, el contenido se muestra igual */
+@media (scripting: none) {
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* Fondo del hero: brillo de agua suave, sin imágenes (no suma peso) */
+.hero-backdrop {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(31, 186, 214, 0.22), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 10%, rgba(11, 147, 176, 0.18), transparent 60%),
+    linear-gradient(180deg, #0a1a2e 0%, rgb(var(--background)) 100%);
+}
+
+/* ---------------------------------------------------------------------
+   Estilos heredados (usados por el flujo de reserva, panel y otras páginas)
+   --------------------------------------------------------------------- */
 
 /* Hero Title Glow Effect for High-End Detailing */
 .hero-title-glow {
@@ -161,7 +325,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #06090f;
+  background: rgb(var(--background));
 }
 
 ::-webkit-scrollbar-thumb {
