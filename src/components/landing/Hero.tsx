@@ -12,7 +12,7 @@ const STEPS = [
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="theme-dark hero-backdrop relative overflow-hidden">
+    <section aria-labelledby="hero-title" className="hero-backdrop relative overflow-hidden">
       <div className="container-site grid items-center gap-12 pb-16 pt-10 sm:pb-20 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-24">
         <div className="space-y-6 text-center lg:text-left">
           <p className="chip mx-auto border-brand-400/30 bg-brand-400/10 text-brand-300 lg:mx-0">

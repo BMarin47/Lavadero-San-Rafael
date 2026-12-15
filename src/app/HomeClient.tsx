@@ -50,6 +50,7 @@ import {
 } from 'lucide-react';
 import { GoogleIcon } from '@/components/GoogleIcon';
 import { SiteHeader } from '@/components/landing/SiteHeader';
+import { BookingHeroCard } from '@/components/landing/BookingHeroCard';
 import { BookingAccess } from '@/components/landing/BookingAccess';
 import { Reveal, SectionHeading } from '@/components/landing/Reveal';
 
@@ -743,7 +744,7 @@ export default function HomeClient({
   };
 
   return (
-    <main className="theme-light min-h-screen relative bg-background text-ink overflow-x-clip">
+    <main className="theme-warm min-h-screen relative bg-background text-ink overflow-x-clip">
       {/* Ambient Radial Mesh Background */}
       {user && <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 app-backdrop" />}
 
@@ -975,8 +976,8 @@ export default function HomeClient({
 
       {/* BARRA DE SESIÓN DE USUARIO */}
       {user && (
-        <nav className="relative z-20 w-full max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex items-center justify-end sm:justify-between gap-3">
-          <div className="hidden sm:flex items-center gap-2">
+        <nav className="relative z-20 w-full max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex items-center justify-end gap-3">
+          <div className="hidden">
             <div className="w-2.5 h-2.5 rounded-full bg-brand-400" />
             <span className="text-sm sm:text-base font-bold tracking-tight text-ink">
               Lavadero <span className="text-brand-400">San Rafael</span>
@@ -1037,127 +1038,12 @@ export default function HomeClient({
         <div className="relative z-10 w-full max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-8 space-y-6 sm:space-y-8">
           {/* FORMULARIO COMPACTO MOBILE PWA CON ACORDEÓN Y SELECTOR HORIZONTAL */}
           <div className="space-y-4">
-            {/* Header Compacto App + pasos sobre franja de marca */}
-            <div className="theme-dark brand-band rounded-ui-lg px-4 pt-6 pb-4 sm:px-6 sm:pt-8 shadow-soft space-y-5">
-            <div className="text-center space-y-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-white/85 flex items-center justify-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-400" />
-                PWA Móvil • Lavadero San Rafael
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-                Reserva de Turno
-              </h2>
-            </div>
+            {/* Portada del negocio (mismo estilo que la app de la barbería) */}
+            <BookingHeroCard />
 
-            {/* INDICADOR DE PROGRESO DE 3 PASOS INTERACTIVO */}
-            <div className="rounded-ui bg-black/20 px-2 py-3 ring-1 ring-white/10">
-              <div className="flex items-center justify-between relative px-2">
-                {/* Línea base conectora */}
-                <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1 bg-ink/[0.06] rounded-full z-0" />
-
-                {/* Línea conectora animada de progreso */}
-                <div
-                  className="absolute left-6 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-brand-400 via-brand-400 to-emerald-400 rounded-full z-0 transition-all duration-500 ease-out"
-                  style={{
-                    width:
-                      selectedSlot && fullName.trim() && phone.trim()
-                        ? 'calc(100% - 48px)'
-                        : selectedSlot
-                        ? 'calc(50% - 24px)'
-                        : '0%',
-                  }}
-                />
-
-                {/* Paso 1: Vehículo */}
-                <button
-                  type="button"
-                  onClick={() => setOpenSection('vehicle')}
-                  className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group rounded-ui-sm"
-                >
-                  <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
-                      openSection === 'vehicle'
-                        ? 'bg-brand-500 text-slate-950 ring-4 ring-brand-400/30 shadow-md shadow-brand-500/30'
-                        : 'bg-emerald-500 text-slate-950 ring-2 ring-emerald-400/40 shadow-md shadow-emerald-500/30'
-                    }`}
-                  >
-                    {openSection === 'vehicle' ? (
-                      '1'
-                    ) : (
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    )}
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${
-                      openSection === 'vehicle' ? 'text-brand-300' : 'text-ink-subtle'
-                    }`}
-                  >
-                    Vehículo
-                  </span>
-                </button>
-
-                {/* Paso 2: Fecha y Turno */}
-                <button
-                  type="button"
-                  onClick={() => setOpenSection('datetime')}
-                  className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group rounded-ui-sm"
-                >
-                  <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
-                      selectedSlot
-                        ? 'bg-emerald-500 text-slate-950 ring-2 ring-emerald-400/40 shadow-md shadow-emerald-500/30'
-                        : openSection === 'datetime'
-                        ? 'bg-brand-500 text-slate-950 ring-4 ring-brand-400/30 shadow-md shadow-brand-500/30'
-                        : 'bg-surface border border-line-strong text-ink-subtle'
-                    }`}
-                  >
-                    {selectedSlot ? (
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    ) : (
-                      '2'
-                    )}
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${
-                      openSection === 'datetime' ? 'text-brand-300' : 'text-ink-subtle'
-                    }`}
-                  >
-                    Fecha y Hora
-                  </span>
-                </button>
-
-                {/* Paso 3: Contacto */}
-                <button
-                  type="button"
-                  onClick={() => setOpenSection('contact')}
-                  className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group rounded-ui-sm"
-                >
-                  <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
-                      fullName.trim() && phone.trim()
-                        ? 'bg-emerald-500 text-slate-950 ring-2 ring-emerald-400/40 shadow-md shadow-emerald-500/30'
-                        : openSection === 'contact'
-                        ? 'bg-brand-500 text-slate-950 ring-4 ring-brand-400/30 shadow-md shadow-brand-500/30'
-                        : 'bg-surface border border-line-strong text-ink-subtle'
-                    }`}
-                  >
-                    {fullName.trim() && phone.trim() ? (
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    ) : (
-                      '3'
-                    )}
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${
-                      openSection === 'contact' ? 'text-brand-300' : 'text-ink-subtle'
-                    }`}
-                  >
-                    Tus Datos
-                  </span>
-                </button>
-              </div>
-            </div>
-            </div>
+            <h2 className="pt-2 font-display text-2xl sm:text-3xl text-ink">
+              Reserva de Turno
+            </h2>
 
             {/* ============================================================== */}
             {/* PASO 1: VEHÍCULO (ACORDEÓN ANIMADO) */}
@@ -1168,21 +1054,27 @@ export default function HomeClient({
                 onClick={() => setOpenSection((prev) => (prev === 'vehicle' ? 'vehicle' : 'vehicle'))}
                 className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'vehicle'
-                    ? 'bg-brand-900/60 border-b border-line'
+                    ? 'bg-surface-raised/50 border-b border-line'
                     : 'hover:bg-ink/[0.03]'
                 }`}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-ui bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 border border-brand-500/30">
-                    <Car className="w-5 h-5" />
-                  </div>
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span
+                    aria-hidden="true"
+                    className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 text-base font-bold border transition-colors ${
+                      openSection === 'vehicle' ? 'bg-brand-500 border-brand-400 text-[#16110a]' : true ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400' : 'bg-surface-raised border-line text-ink-muted'
+                    }`}
+                  >
+                    {openSection !== 'vehicle' && true ? <Check className="w-4 h-4 stroke-[3]" /> : '1'}
+                  </span>
                   <div className="min-w-0">
-                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ink-subtle flex items-center gap-1.5 whitespace-nowrap">
-                      <span>Paso 1</span>
-                      <span className="text-ink-subtle">•</span>
+                    <div className="text-base font-semibold text-ink flex items-center gap-2 whitespace-nowrap">
+                      <Car className="w-4 h-4 text-brand-400 shrink-0" aria-hidden="true" />
+                      <span className="sr-only">Paso 1</span>
+                      <span className="sr-only">•</span>
                       <span>Vehículo</span>
                     </div>
-                    <div className="text-sm sm:text-base font-bold text-ink leading-snug line-clamp-2 break-words">
+                    <div className="mt-0.5 text-sm text-ink-muted leading-snug line-clamp-2 break-words">
                       {vehicleSummaryDisplay}
                     </div>
                   </div>
@@ -1232,7 +1124,7 @@ export default function HomeClient({
                       <button
                         type="button"
                         onClick={() => setOpenSection('datetime')}
-                        className="w-full min-h-12 py-3 px-4 rounded-ui bg-brand-500/15 hover:bg-brand-500/25 border border-brand-500/30 text-brand-300 font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                        className="w-full min-h-12 py-3 px-4 rounded-ui bg-brand-500 hover:bg-brand-400 border border-brand-400 text-[#16110a] font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
                       >
                         <span>Continuar a Fecha y Turno</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -1252,27 +1144,27 @@ export default function HomeClient({
                 onClick={() => setOpenSection((prev) => (prev === 'datetime' ? 'datetime' : 'datetime'))}
                 className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'datetime'
-                    ? 'bg-brand-900/60 border-b border-line'
+                    ? 'bg-surface-raised/50 border-b border-line'
                     : 'hover:bg-ink/[0.03]'
                 }`}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div
-                    className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 border ${
-                      selectedSlot
-                        ? 'bg-brand-500/20 text-brand-400 border-brand-500/30'
-                        : 'bg-ink/[0.05] text-ink-subtle border-line'
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span
+                    aria-hidden="true"
+                    className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 text-base font-bold border transition-colors ${
+                      openSection === 'datetime' ? 'bg-brand-500 border-brand-400 text-[#16110a]' : Boolean(selectedSlot) ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400' : 'bg-surface-raised border-line text-ink-muted'
                     }`}
                   >
-                    <Calendar className="w-5 h-5" />
-                  </div>
+                    {openSection !== 'datetime' && Boolean(selectedSlot) ? <Check className="w-4 h-4 stroke-[3]" /> : '2'}
+                  </span>
                   <div className="min-w-0">
-                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ink-subtle flex items-center gap-1.5 whitespace-nowrap">
-                      <span>Paso 2</span>
-                      <span className="text-ink-subtle">•</span>
+                    <div className="text-base font-semibold text-ink flex items-center gap-2 whitespace-nowrap">
+                      <Calendar className="w-4 h-4 text-brand-400 shrink-0" aria-hidden="true" />
+                      <span className="sr-only">Paso 2</span>
+                      <span className="sr-only">•</span>
                       <span>Fecha y Horario</span>
                     </div>
-                    <div className="text-sm sm:text-base font-bold text-ink leading-snug line-clamp-2 break-words">
+                    <div className="mt-0.5 text-sm text-ink-muted leading-snug line-clamp-2 break-words">
                       {selectedSlot
                         ? `${formatDateToAR(selectedDate)} • ${selectedSlot.startTime} a ${selectedSlot.endTime} hs`
                         : selectedDate
@@ -1343,27 +1235,27 @@ export default function HomeClient({
                 onClick={() => setOpenSection((prev) => (prev === 'contact' ? 'contact' : 'contact'))}
                 className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'contact'
-                    ? 'bg-brand-900/60 border-b border-line'
+                    ? 'bg-surface-raised/50 border-b border-line'
                     : 'hover:bg-ink/[0.03]'
                 }`}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div
-                    className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 border ${
-                      fullName.trim() && phone.trim()
-                        ? 'bg-brand-500/20 text-brand-400 border-brand-500/30'
-                        : 'bg-ink/[0.05] text-ink-subtle border-line'
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span
+                    aria-hidden="true"
+                    className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 text-base font-bold border transition-colors ${
+                      openSection === 'contact' ? 'bg-brand-500 border-brand-400 text-[#16110a]' : Boolean(fullName.trim() && phone.trim()) ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400' : 'bg-surface-raised border-line text-ink-muted'
                     }`}
                   >
-                    <UserIcon className="w-5 h-5" />
-                  </div>
+                    {openSection !== 'contact' && Boolean(fullName.trim() && phone.trim()) ? <Check className="w-4 h-4 stroke-[3]" /> : '3'}
+                  </span>
                   <div className="min-w-0">
-                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ink-subtle flex items-center gap-1.5 whitespace-nowrap">
-                      <span>Paso 3</span>
-                      <span className="text-ink-subtle">•</span>
+                    <div className="text-base font-semibold text-ink flex items-center gap-2 whitespace-nowrap">
+                      <UserIcon className="w-4 h-4 text-brand-400 shrink-0" aria-hidden="true" />
+                      <span className="sr-only">Paso 3</span>
+                      <span className="sr-only">•</span>
                       <span>Contacto</span>
                     </div>
-                    <div className="text-sm sm:text-base font-bold text-ink leading-snug line-clamp-2 break-words">
+                    <div className="mt-0.5 text-sm text-ink-muted leading-snug line-clamp-2 break-words">
                       {fullName.trim() ? fullName.trim() : 'Tus Datos'}
                       {phone.trim() ? ` • +54 9 ${phone.replace(/\D/g, '')}` : ''}
                     </div>
@@ -1552,7 +1444,7 @@ export default function HomeClient({
                   <span
                     className={`text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider shadow-sm shrink-0 ${
                       paymentMethod === 'MERCADO_PAGO'
-                        ? 'bg-[#009EE3] text-ink'
+                        ? 'bg-[#009EE3] text-[#03141f]'
                         : 'bg-ink/[0.06] text-ink-subtle'
                     }`}
                   >
@@ -1609,7 +1501,7 @@ export default function HomeClient({
                       </span>
                     )}
                   </div>
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight flex items-baseline gap-1.5">
+                  <div className="text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-tight flex items-baseline gap-1.5">
                     ${currentTotal.toLocaleString('es-AR')}{' '}
                     <span className="text-xs font-normal text-ink-subtle">ARS</span>
                     {paymentMethod === 'CASH' && (

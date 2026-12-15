@@ -47,3 +47,24 @@ export const OPENING_HOURS = [
   { days: 'Sábados', hours: '09:00 a 13:00 hs' },
   { days: 'Domingos', hours: 'Cerrado' },
 ] as const;
+
+/** Horario resumido para la portada de la reserva (mismos datos que OPENING_HOURS). */
+export const HOURS_SHORT = 'Lun a Vie 09 a 13 y 16 a 20 hs · Sáb 09 a 13 hs';
+
+/**
+ * Foto de portada de la pantalla de reserva (frente del local, el box de lavado…).
+ * Ruta dentro de /public, ej: '/fotos/portada.jpg'. Vacío = textura cálida de reemplazo.
+ */
+export const COVER_IMAGE = '';
+
+/**
+ * Foto por tipo de vehículo para las tarjetas del paso 1 (fotos reales del lavadero).
+ * Ruta dentro de /public, ej: '/fotos/auto.jpg'. Vacío = ícono de reemplazo.
+ */
+export const VEHICLE_IMAGES: Record<string, string> = {
+  CAR: '',
+  SUV: '',
+  PICKUP: '',
+  LARGE_PICKUP: '',
+  UTILITY: '',
+};

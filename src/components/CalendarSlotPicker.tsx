@@ -341,7 +341,7 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                   <div className="text-[11px] uppercase font-bold text-ink-subtle">
                     {d.dayName}
                   </div>
-                  <div className={`font-display text-lg font-bold my-0.5 ${isDisabled ? 'text-ink-subtle' : 'text-ink'}`}>
+                  <div className={`text-lg font-bold tabular-nums my-0.5 ${isDisabled ? 'text-ink-subtle' : 'text-ink'}`}>
                     {d.dayNumber}
                   </div>
                   <div

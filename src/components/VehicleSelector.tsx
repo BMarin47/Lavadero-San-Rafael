@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Car, CarFront, Truck, Bus, Check, Clock } from 'lucide-react';
 import {
@@ -8,6 +9,7 @@ import {
   VehicleCategoryType as VehicleType,
   normalizeVehicleType,
 } from '@/lib/config';
+import { VEHICLE_IMAGES } from '@/lib/site-content';
 
 export type { VehicleType };
 export { VEHICLE_CONFIG };
@@ -63,71 +65,81 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({
   if (compact) {
     return (
       <div className="space-y-3">
-        <div>
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
-              Categoría y Tamaño
-            </span>
-            <span className="text-xs text-brand-400 font-semibold">
-              Tarifa base • Tiempo est.
-            </span>
-          </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm font-semibold text-ink-muted">Categoría y Tamaño</span>
+          <span className="text-xs text-ink-subtle">Tarifa base • Tiempo est.</span>
+        </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {vehicleTypes.map((type, idx) => {
-              const cfg = VEHICLE_CONFIG[type];
-              const isSelected = normalizeVehicleType(selectedType) === type;
-              const isLastOdd =
-                vehicleTypes.length % 2 === 1 && idx === vehicleTypes.length - 1;
+        <ul className="grid grid-cols-1 gap-3">
+          {vehicleTypes.map((type) => {
+            const cfg = VEHICLE_CONFIG[type];
+            const isSelected = normalizeVehicleType(selectedType) === type;
+            const photo = VEHICLE_IMAGES[type];
 
-              return (
+            return (
+              <li key={type} className="flex">
                 <motion.button
-                  key={type}
                   type="button"
-                  whileHover={{ scale: 1.02, y: -1 }}
-                  whileTap={{ scale: 0.96 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => handleCategoryClick(type)}
-                  className={`min-h-[7.5rem] py-3 px-2 rounded-ui border text-center transition-colors duration-200 relative flex flex-col items-center justify-center cursor-pointer ${
-                    isLastOdd ? 'col-span-2 sm:col-span-1' : ''
-                  } ${
+                  aria-pressed={isSelected}
+                  className={`group relative flex w-full overflow-hidden rounded-ui-lg border text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'border-brand-400 bg-gradient-to-b from-brand-500/25 to-brand-600/15 text-ink ring-1 ring-brand-400/50 shadow-md shadow-brand-500/20'
-                      : 'border-line bg-surface-sunken/60 text-ink-muted hover:border-brand-400/30 hover:bg-surface/50'
+                      ? 'border-brand-500 bg-brand-500/10 ring-2 ring-brand-500/70'
+                      : 'border-line-strong bg-ink/[0.03] hover:border-ink/25 hover:bg-ink/[0.05]'
                   }`}
                 >
-                  <motion.div
-                    animate={
-                      isSelected
-                        ? { scale: [1, 1.25, 0.95, 1], rotate: [0, -8, 8, 0] }
-                        : { scale: 1, rotate: 0 }
-                    }
-                    transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className={`p-1 rounded-lg mb-0.5 ${
-                      isSelected ? 'text-brand-400' : 'text-ink-subtle'
-                    }`}
-                  >
-                    {renderVehicleIcon(type, true)}
-                  </motion.div>
-                  <div className="text-sm font-bold leading-tight text-ink">
-                    {cfg.label}
+                  {/* Foto del vehículo (o ícono mientras no haya foto) */}
+                  <div className="relative w-24 shrink-0 self-stretch bg-surface-raised sm:w-32 min-h-24">
+                    {photo ? (
+                      <Image
+                        src={photo}
+                        alt={cfg.label}
+                        fill
+                        sizes="128px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand-500/20 via-surface-raised to-surface">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-ui-lg border border-brand-500/30 bg-brand-500/15 text-brand-400">
+                          {renderVehicleIcon(type, false)}
+                        </span>
+                      </span>
+                    )}
                   </div>
-                  <div className="text-xs text-ink-subtle leading-tight mt-0.5">
-                    {cfg.sublabel}
-                  </div>
-                  <div className="flex items-center justify-center gap-1.5 mt-1">
-                    <span className="text-sm font-bold text-brand-300">
-                      ${cfg.price.toLocaleString('es-AR')}
-                    </span>
-                    <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-ink/[0.06] text-ink-muted border border-line inline-flex items-center gap-0.5">
-                      <Clock className="w-2.5 h-2.5 text-brand-400" />
-                      {cfg.durationHours} hs
-                    </span>
+
+                  {/* Datos */}
+                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-3.5 sm:p-4">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-lg font-semibold leading-snug text-ink">{cfg.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                            isSelected ? 'border-brand-400 bg-brand-500 text-[#16110a]' : 'border-ink-subtle/60'
+                          }`}
+                        >
+                          {isSelected && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                        </span>
+                      </div>
+                      <span className="mt-0.5 block text-sm text-ink-muted">{cfg.sublabel}</span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 text-sm text-ink-muted">
+                        <Clock className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
+                        {cfg.durationHours} hs
+                      </span>
+                      <span className={`text-xl font-bold tracking-tight ${isSelected ? 'text-brand-300' : 'text-ink'}`}>
+                        ${cfg.price.toLocaleString('es-AR')}
+                      </span>
+                    </div>
                   </div>
                 </motion.button>
-              );
-            })}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     );
   }

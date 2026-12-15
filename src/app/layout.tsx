@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, Fraunces } from 'next/font/google';
 import './globals.css';
 import { PWAInstallBanner } from '@/components/PWAInstallBanner';
 import { BRAND_CONFIG } from '@/lib/config';
@@ -11,9 +11,8 @@ const fontBody = Inter({
   variable: '--font-body',
 });
 
-const fontDisplay = Plus_Jakarta_Sans({
+const fontDisplay = Fraunces({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
   // 'optional': si la fuente no llegó a tiempo se queda la de respaldo (sin re-dibujar toda la página)
   display: 'optional',
   variable: '--font-display',
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#07111f',
+  themeColor: '#14110e',
 };
 
 export default function RootLayout({
