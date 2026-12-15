@@ -5,7 +5,7 @@ import { DEFAULT_WHATSAPP_MESSAGE, whatsAppLink } from './WhatsAppIcon';
 export function SiteFooter({ showSectionLinks = true }: { showSectionLinks?: boolean }) {
   return (
     // pb extra en celular para que el botón flotante de WhatsApp no tape el texto
-    <footer className="defer-render border-t border-line bg-surface-sunken pb-28 pt-12 [contain-intrinsic-size:auto_420px] sm:pb-12">
+    <footer className="theme-dark defer-render border-t border-line bg-surface-sunken pb-28 pt-12 [contain-intrinsic-size:auto_420px] sm:pb-12">
       <div className="container-site grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-3">
           <div className="flex items-center gap-3">

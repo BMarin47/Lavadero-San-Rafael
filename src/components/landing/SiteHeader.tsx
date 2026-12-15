@@ -77,7 +77,7 @@ export function SiteHeader({
           {isLoggedIn ? (
             <Link
               href="/dashboard"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line-strong bg-white/[0.06] px-3 text-sm font-semibold text-ink transition-colors hover:bg-white/[0.12]"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line-strong bg-ink/[0.06] px-3 text-sm font-semibold text-ink transition-colors hover:bg-ink/[0.12]"
               title="Ir a mi cuenta"
               aria-label="Mi Cuenta"
             >
@@ -89,7 +89,7 @@ export function SiteHeader({
               type="button"
               onClick={onSignIn}
               disabled={isSigningInGoogle}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-3.5 text-sm sm:px-4 font-semibold text-slate-900 shadow-soft-sm transition-colors hover:bg-slate-100 disabled:opacity-60"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-3.5 text-sm sm:px-4 font-semibold text-background shadow-soft-sm transition-colors hover:bg-ink/85 disabled:opacity-60"
               title="Iniciar Sesión con Google"
             >
               <GoogleIcon className="hidden h-4 w-4 shrink-0 min-[400px]:block" />

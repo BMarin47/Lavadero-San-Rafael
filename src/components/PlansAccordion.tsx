@@ -51,7 +51,7 @@ export function PlansAccordion({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-3 text-left transition-colors hover:bg-white/[0.03] cursor-pointer"
+        className="w-full px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-3 text-left transition-colors hover:bg-ink/[0.03] cursor-pointer"
         aria-expanded={isOpen}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -78,7 +78,7 @@ export function PlansAccordion({
             {isOpen ? 'Cerrar' : 'Ver Planes'}
           </span>
           <div
-            className={`w-8 h-8 rounded-ui-sm bg-white/[0.06] flex items-center justify-center text-brand-300 transition-transform duration-300 ${
+            className={`w-8 h-8 rounded-ui-sm bg-ink/[0.06] flex items-center justify-center text-brand-300 transition-transform duration-300 ${
               isOpen ? 'rotate-180 bg-brand-400/15' : ''
             }`}
           >
@@ -106,7 +106,7 @@ export function PlansAccordion({
                   className={`min-h-9 px-3 py-1.5 rounded-ui-sm text-sm font-semibold transition-colors cursor-pointer ${
                     selectedVehicle === opt.type
                       ? 'bg-brand-400 text-slate-950 shadow-soft-sm'
-                      : 'text-ink-muted hover:text-ink hover:bg-white/[0.05]'
+                      : 'text-ink-muted hover:text-ink hover:bg-ink/[0.05]'
                   }`}
                 >
                   {opt.label}

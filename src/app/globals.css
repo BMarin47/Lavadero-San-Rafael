@@ -345,3 +345,104 @@ h1, h2, h3 {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ==========================================================================
+   TEMA CLARO DE LA PÁGINA PRINCIPAL
+   .theme-light redefine los tokens (fondo claro, tarjetas blancas, texto oscuro).
+   .theme-dark vuelve a los tokens oscuros dentro de una zona (hero, franja de
+   la reserva, pie). Las demás páginas (panel, admin) siguen con :root.
+   ========================================================================== */
+.theme-light {
+  --background: 241 245 250; /* #f1f5fa */
+  --foreground: 15 23 42;
+  --color-surface: 255 255 255;
+  --color-surface-raised: 241 245 249; /* #f1f5f9 */
+  --color-surface-sunken: 255 255 255;
+  --color-border: rgba(15, 23, 42, 0.1);
+  --color-border-strong: rgba(15, 23, 42, 0.18);
+  --color-text: 15 23 42; /* #0f172a */
+  --color-text-muted: 51 65 85; /* #334155 */
+  --color-text-subtle: 82 96 115; /* #526073 */
+  --color-brand-300: 6 95 120; /* #065f78 */
+  --color-brand-400: 7 112 140; /* #07708c */
+  --color-brand-500: 14 165 201; /* #0ea5c9 */
+  --color-brand-600: 7 112 140;
+  --color-brand-900: 224 244 249; /* #e0f4f9 */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(15, 23, 42, 0.1);
+  --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.22);
+  --shadow-lg: 0 28px 56px -20px rgba(15, 23, 42, 0.3);
+  color: rgb(var(--color-text));
+}
+
+.theme-dark {
+  --background: 7 17 31;
+  --foreground: 241 246 251;
+  --color-surface: 12 26 44;
+  --color-surface-raised: 17 35 57;
+  --color-surface-sunken: 5 12 23;
+  --color-border: rgba(148, 197, 255, 0.12);
+  --color-border-strong: rgba(148, 197, 255, 0.24);
+  --color-text: 241 246 251;
+  --color-text-muted: 180 195 214;
+  --color-text-subtle: 143 161 184;
+  --color-brand-300: 139 230 245;
+  --color-brand-400: 79 214 236;
+  --color-brand-500: 31 186 214;
+  --color-brand-600: 11 147 176;
+  --color-brand-900: 10 52 70;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px -2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+  color: rgb(var(--color-text));
+}
+
+body:has(main.theme-light) {
+  background-color: rgb(241 245 250);
+}
+
+/* Portada: azul petróleo intenso con brillos de la marca */
+.theme-light .hero-backdrop {
+  background:
+    radial-gradient(48rem 26rem at 90% -10%, rgba(79, 214, 236, 0.35), transparent 60%),
+    radial-gradient(36rem 22rem at -10% 110%, rgba(255, 181, 31, 0.16), transparent 60%),
+    linear-gradient(160deg, #0b5f7d 0%, #083f58 55%, #06283b 100%);
+}
+
+/* Franja de color de la reserva */
+.brand-band {
+  --color-text-subtle: 203 222 236;
+  --color-brand-300: 165 240 250;
+  background:
+    radial-gradient(28rem 14rem at 100% 0%, rgba(79, 214, 236, 0.4), transparent 60%),
+    linear-gradient(150deg, #0b6f8f 0%, #084a66 60%, #06314a 100%);
+}
+
+/* Colores de estado legibles sobre fondo claro */
+.theme-light .text-emerald-300,
+.theme-light .text-emerald-400 { color: #047857; }
+.theme-light .text-rose-100,
+.theme-light .text-rose-200,
+.theme-light .text-rose-300,
+.theme-light .text-rose-400,
+.theme-light .text-rose-300\/90,
+.theme-light .text-rose-400\/70,
+.theme-light .hover\:text-rose-100:hover { color: #be123c; }
+.theme-light .text-amber-100,
+.theme-light .text-amber-200,
+.theme-light .text-amber-300,
+.theme-light .text-amber-400,
+.theme-light .text-amber-300\/90 { color: #b45309; }
+.theme-light .text-\[\#00c8ff\] { color: #0369a1; }
+.theme-light .theme-dark .text-emerald-300,
+.theme-light .theme-dark .text-emerald-400 { color: #34d399; }
+.theme-light .skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.05) 25%, rgba(15, 23, 42, 0.1) 37%, rgba(15, 23, 42, 0.05) 63%);
+  background-size: 400% 100%;
+}
+
+/* Fondo de la pantalla de reserva (sesión iniciada): claro con un toque de marca */
+.app-backdrop {
+  background:
+    radial-gradient(50rem 24rem at 50% -8rem, rgba(14, 165, 201, 0.18), transparent 70%),
+    rgb(var(--background));
+}

@@ -525,21 +525,21 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
   return (
     <div className="luxury-glass rounded-3xl p-6 sm:p-8 space-y-7 transition-all duration-300">
       {/* Header de Sección */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
+      <div className="flex items-center justify-between border-b border-line pb-5">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-blue-600/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shadow-md shadow-cyan-500/10">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-500/20 to-brand-600/20 border border-brand-500/30 text-brand-400 flex items-center justify-center shadow-md shadow-brand-500/10">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-black text-white tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-ink tracking-tight">
               Fecha y Horario de Atención
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-ink-subtle mt-0.5">
               Seleccioná el día y bloque horario para tu reserva (duración est. {durationHours} hs)
             </p>
           </div>
         </div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 px-3.5 py-1.5 rounded-full border border-cyan-500/25 shadow-sm">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-brand-400 bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/25 shadow-sm">
           En vivo
         </span>
       </div>
@@ -547,11 +547,11 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
       {/* Selector de Fecha */}
       <div className="space-y-3.5">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block" />
+          <label className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-400 inline-block" />
             Días Disponibles
           </label>
-          <span className="text-[11px] text-slate-400 font-medium">San Rafael, Mendoza</span>
+          <span className="text-[11px] text-ink-subtle font-medium">San Rafael, Mendoza</span>
         </div>
 
         <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
@@ -571,18 +571,18 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                 onClick={() => handleDaySelect(d.dateString, isDisabled)}
                 className={`p-3.5 rounded-2xl border text-center transition-colors duration-300 relative ${
                   isSelected
-                    ? 'border-cyan-400 bg-gradient-to-b from-cyan-500/25 via-blue-600/15 to-slate-950/80 text-white ring-1 ring-cyan-400/50 shadow-xl shadow-cyan-500/20 cursor-pointer disabled:cursor-wait'
+                    ? 'border-brand-400 bg-gradient-to-b from-brand-500/25 via-brand-600/15 to-surface-sunken/80 text-ink ring-1 ring-brand-400/50 shadow-xl shadow-brand-500/20 cursor-pointer disabled:cursor-wait'
                     : isDisabled
-                    ? 'border-white/[0.04] bg-slate-950/30 text-slate-600 cursor-not-allowed opacity-40 select-none'
+                    ? 'border-line bg-surface-sunken/30 text-ink-subtle cursor-not-allowed opacity-40 select-none'
                     : loading
-                    ? 'border-white/[0.06] bg-slate-950/40 text-slate-500 cursor-wait opacity-50 select-none'
-                    : 'border-white/[0.08] bg-slate-950/60 text-slate-300 hover:border-cyan-400/40 hover:bg-slate-900/60 hover:text-white cursor-pointer'
+                    ? 'border-line bg-surface-sunken/40 text-ink-subtle cursor-wait opacity-50 select-none'
+                    : 'border-line bg-surface-sunken/60 text-ink-muted hover:border-brand-400/40 hover:bg-surface/60 hover:text-ink cursor-pointer'
                 }`}
               >
-                <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                <div className="text-[10px] uppercase font-bold tracking-wider text-ink-subtle">
                   {d.dayName}
                 </div>
-                <div className={`text-xl font-black my-1 ${isDisabled ? 'text-slate-500' : 'text-white'}`}>
+                <div className={`text-xl font-black my-1 ${isDisabled ? 'text-ink-subtle' : 'text-ink'}`}>
                   {d.dayNumber}
                 </div>
                 <div
@@ -590,13 +590,13 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                     isDisabled
                       ? 'text-rose-400/70'
                       : isSelected
-                      ? 'text-cyan-300 font-black'
+                      ? 'text-brand-300 font-black'
                       : 'text-emerald-400'
                   }`}
                 >
                   {isSelected && loading ? (
                     <>
-                      <Loader2 className="w-3 h-3 animate-spin text-cyan-300" />
+                      <Loader2 className="w-3 h-3 animate-spin text-brand-300" />
                       <span>Cargando</span>
                     </>
                   ) : d.isSunday ? (
@@ -629,18 +629,18 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
             {/* Estado de carga claro con Spinner + Skeleton */}
             {loading && (
               <div className="space-y-3.5 pt-2 animate-in fade-in duration-200">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/25">
-                  <div className="flex items-center gap-2.5 text-cyan-300 text-xs sm:text-sm font-bold">
-                    <Loader2 className="w-4 h-4 animate-spin text-cyan-400 shrink-0" />
+                <div className="flex items-center justify-between p-3 rounded-xl bg-brand-500/10 border border-brand-500/25">
+                  <div className="flex items-center gap-2.5 text-brand-300 text-xs sm:text-sm font-bold">
+                    <Loader2 className="w-4 h-4 animate-spin text-brand-400 shrink-0" />
                     <span>Cargando horarios disponibles...</span>
                   </div>
-                  <span className="text-[11px] text-cyan-400/80 font-medium">Consultando agenda</span>
+                  <span className="text-[11px] text-brand-400/80 font-medium">Consultando agenda</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {[1, 2, 3, 4].map((i) => (
                     <div
                       key={i}
-                      className="h-20 rounded-2xl border border-white/[0.07] bg-slate-950/60 p-4 flex items-center justify-between overflow-hidden relative"
+                      className="h-20 rounded-2xl border border-line bg-surface-sunken/60 p-4 flex items-center justify-between overflow-hidden relative"
                     >
                       <div className="space-y-2">
                         <div className="h-4 w-28 rounded skeleton-shimmer" />
@@ -688,11 +688,11 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
             {!loading && !fetchError && isOpen && (
               <div className="space-y-3.5 pt-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block" />
+                  <label className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-400 inline-block" />
                     Turnos Disponibles ({durationHours} horas)
                   </label>
-                  <span className="text-[11px] text-slate-400 font-medium">Actualización automática</span>
+                  <span className="text-[11px] text-ink-subtle font-medium">Actualización automática</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -725,20 +725,20 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                         }}
                         className={`p-4 sm:p-5 rounded-2xl border text-left flex items-center justify-between transition-colors duration-200 ${
                           isDisabled
-                            ? 'opacity-40 bg-slate-950/40 border-white/[0.04] cursor-not-allowed text-slate-500 select-none'
+                            ? 'opacity-40 bg-surface-sunken/40 border-line cursor-not-allowed text-ink-subtle select-none'
                             : isSelected
-                            ? 'border-cyan-400 bg-gradient-to-r from-cyan-500/25 via-blue-600/15 to-slate-900/90 text-white ring-1 ring-cyan-400/60 shadow-xl shadow-cyan-500/20 cursor-pointer'
-                            : 'border-white/[0.08] bg-slate-950/60 text-slate-200 hover:border-cyan-400/40 hover:bg-slate-900/60 cursor-pointer'
+                            ? 'border-brand-400 bg-gradient-to-r from-brand-500/25 via-brand-600/15 to-surface/90 text-ink ring-1 ring-brand-400/60 shadow-xl shadow-brand-500/20 cursor-pointer'
+                            : 'border-line bg-surface-sunken/60 text-ink hover:border-brand-400/40 hover:bg-surface/60 cursor-pointer'
                         }`}
                       >
                         <div className="space-y-1.5">
-                          <div className="text-sm sm:text-base font-extrabold flex items-center gap-2 text-white">
-                            <Clock className={`w-4 h-4 ${isDisabled ? 'text-slate-500' : 'text-cyan-400'}`} />
-                            <span className={isDisabled ? 'text-slate-400' : 'text-white'}>
+                          <div className="text-sm sm:text-base font-extrabold flex items-center gap-2 text-ink">
+                            <Clock className={`w-4 h-4 ${isDisabled ? 'text-ink-subtle' : 'text-brand-400'}`} />
+                            <span className={isDisabled ? 'text-ink-subtle' : 'text-ink'}>
                               {slot.startTime} a {slot.endTime} hs
                             </span>
                           </div>
-                          <div className="text-xs text-slate-400 pl-6">
+                          <div className="text-xs text-ink-subtle pl-6">
                             {isPast
                               ? 'No disponible (horario ya transcurrido)'
                               : slot.isAvailable
@@ -750,11 +750,11 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
                         <span
                           className={`text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-wider shrink-0 shadow-sm ${
                             isPast
-                              ? 'bg-slate-800/70 text-slate-400 border border-slate-700/60'
+                              ? 'bg-surface-raised/70 text-ink-subtle border border-line-strong/60'
                               : !slot.isAvailable
                               ? 'bg-rose-500/15 text-rose-400 border border-rose-500/25'
                               : isSelected
-                              ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black'
+                              ? 'bg-gradient-to-r from-brand-400 to-brand-500 text-slate-950 font-black'
                               : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'
                           }`}
                         >

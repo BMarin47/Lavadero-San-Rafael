@@ -743,9 +743,9 @@ export default function HomeClient({
   };
 
   return (
-    <main className="min-h-screen relative bg-background text-ink overflow-x-clip">
+    <main className="theme-light min-h-screen relative bg-background text-ink overflow-x-clip">
       {/* Ambient Radial Mesh Background */}
-      {user && <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 hero-backdrop" />}
+      {user && <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 app-backdrop" />}
 
       {/* Escuchador de Retorno de Mercado Pago */}
       <Suspense fallback={null}>
@@ -990,7 +990,7 @@ export default function HomeClient({
               <Calendar className="w-3.5 h-3.5 text-brand-400" />
               <span className="whitespace-nowrap">Mis Turnos</span>
             </Link>
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-ui bg-white/[0.07] border border-line-strong text-xs text-ink">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-ui bg-ink/[0.07] border border-line-strong text-xs text-ink">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
               <span className="max-w-[120px] sm:max-w-[200px] truncate font-medium text-ink-muted">
                 {user.email}
@@ -1037,22 +1037,23 @@ export default function HomeClient({
         <div className="relative z-10 w-full max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-8 space-y-6 sm:space-y-8">
           {/* FORMULARIO COMPACTO MOBILE PWA CON ACORDEÓN Y SELECTOR HORIZONTAL */}
           <div className="space-y-4">
-            {/* Header Compacto App */}
-            <div className="text-center space-y-1 pb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center justify-center gap-1.5">
+            {/* Header Compacto App + pasos sobre franja de marca */}
+            <div className="theme-dark brand-band rounded-ui-lg px-4 pt-6 pb-4 sm:px-6 sm:pt-8 shadow-soft space-y-5">
+            <div className="text-center space-y-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-white/85 flex items-center justify-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-400" />
                 PWA Móvil • Lavadero San Rafael
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
                 Reserva de Turno
               </h2>
             </div>
 
             {/* INDICADOR DE PROGRESO DE 3 PASOS INTERACTIVO */}
-            <div className="p-4 rounded-ui-lg bg-surface border border-line shadow-soft-sm">
+            <div className="rounded-ui bg-black/20 px-2 py-3 ring-1 ring-white/10">
               <div className="flex items-center justify-between relative px-2">
                 {/* Línea base conectora */}
-                <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1 bg-white/[0.06] rounded-full z-0" />
+                <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1 bg-ink/[0.06] rounded-full z-0" />
 
                 {/* Línea conectora animada de progreso */}
                 <div
@@ -1156,18 +1157,19 @@ export default function HomeClient({
                 </button>
               </div>
             </div>
+            </div>
 
             {/* ============================================================== */}
             {/* PASO 1: VEHÍCULO (ACORDEÓN ANIMADO) */}
             {/* ============================================================== */}
-            <div className="rounded-ui-lg overflow-hidden border border-line bg-surface-sunken/60 transition-all duration-300">
+            <div className="rounded-ui-lg overflow-hidden border border-line bg-surface shadow-soft-sm transition-all duration-300">
               <button
                 type="button"
                 onClick={() => setOpenSection((prev) => (prev === 'vehicle' ? 'vehicle' : 'vehicle'))}
                 className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'vehicle'
-                    ? 'bg-surface/90 border-b border-line'
-                    : 'hover:bg-white/[0.03]'
+                    ? 'bg-brand-900/60 border-b border-line'
+                    : 'hover:bg-ink/[0.03]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -1244,14 +1246,14 @@ export default function HomeClient({
             {/* ============================================================== */}
             {/* PASO 2: FECHA Y TURNO (ACORDEÓN ANIMADO) */}
             {/* ============================================================== */}
-            <div className="rounded-ui-lg overflow-hidden border border-line bg-surface-sunken/60 transition-all duration-300">
+            <div className="rounded-ui-lg overflow-hidden border border-line bg-surface shadow-soft-sm transition-all duration-300">
               <button
                 type="button"
                 onClick={() => setOpenSection((prev) => (prev === 'datetime' ? 'datetime' : 'datetime'))}
                 className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'datetime'
-                    ? 'bg-surface/90 border-b border-line'
-                    : 'hover:bg-white/[0.03]'
+                    ? 'bg-brand-900/60 border-b border-line'
+                    : 'hover:bg-ink/[0.03]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -1259,7 +1261,7 @@ export default function HomeClient({
                     className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 border ${
                       selectedSlot
                         ? 'bg-brand-500/20 text-brand-400 border-brand-500/30'
-                        : 'bg-white/[0.05] text-ink-subtle border-line'
+                        : 'bg-ink/[0.05] text-ink-subtle border-line'
                     }`}
                   >
                     <Calendar className="w-5 h-5" />
@@ -1334,15 +1336,15 @@ export default function HomeClient({
             <div
               ref={step3Ref}
               id="paso-3-contacto"
-              className="scroll-mt-20 rounded-ui-lg overflow-hidden border border-line bg-surface-sunken/60 transition-all duration-300"
+              className="scroll-mt-20 rounded-ui-lg overflow-hidden border border-line bg-surface shadow-soft-sm transition-all duration-300"
             >
               <button
                 type="button"
                 onClick={() => setOpenSection((prev) => (prev === 'contact' ? 'contact' : 'contact'))}
                 className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'contact'
-                    ? 'bg-surface/90 border-b border-line'
-                    : 'hover:bg-white/[0.03]'
+                    ? 'bg-brand-900/60 border-b border-line'
+                    : 'hover:bg-ink/[0.03]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -1350,7 +1352,7 @@ export default function HomeClient({
                     className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 border ${
                       fullName.trim() && phone.trim()
                         ? 'bg-brand-500/20 text-brand-400 border-brand-500/30'
-                        : 'bg-white/[0.05] text-ink-subtle border-line'
+                        : 'bg-ink/[0.05] text-ink-subtle border-line'
                     }`}
                   >
                     <UserIcon className="w-5 h-5" />
@@ -1464,7 +1466,7 @@ export default function HomeClient({
                             WhatsApp / Celular *
                           </label>
                           <div className="flex min-h-12 rounded-ui bg-surface-sunken border border-line-strong focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-400/40 overflow-hidden transition-colors">
-                            <span className="inline-flex items-center px-3.5 bg-white/[0.04] border-r border-line text-base font-semibold text-brand-300 select-none whitespace-nowrap shrink-0">
+                            <span className="inline-flex items-center px-3.5 bg-ink/[0.04] border-r border-line text-base font-semibold text-brand-300 select-none whitespace-nowrap shrink-0">
                               +54 9
                             </span>
                             <input
@@ -1530,7 +1532,7 @@ export default function HomeClient({
                   onClick={() => setPaymentMethod('MERCADO_PAGO')}
                   className={`w-full p-3.5 sm:p-4 rounded-ui-lg border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                     paymentMethod === 'MERCADO_PAGO'
-                      ? 'border-[#009EE3] bg-gradient-to-r from-[#009EE3]/20 via-[#009EE3]/10 to-slate-950/90 ring-1 ring-[#009EE3]/50 shadow-soft shadow-[#009EE3]/20'
+                      ? 'border-[#009EE3] bg-gradient-to-r from-[#009EE3]/20 via-[#009EE3]/10 to-surface-sunken/90 ring-1 ring-[#009EE3]/50 shadow-soft shadow-[#009EE3]/20'
                       : 'border-line bg-surface-sunken/60 hover:border-[#009EE3]/40 hover:bg-surface/50'
                   }`}
                 >
@@ -1551,7 +1553,7 @@ export default function HomeClient({
                     className={`text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider shadow-sm shrink-0 ${
                       paymentMethod === 'MERCADO_PAGO'
                         ? 'bg-[#009EE3] text-ink'
-                        : 'bg-white/[0.06] text-ink-subtle'
+                        : 'bg-ink/[0.06] text-ink-subtle'
                     }`}
                   >
                     {paymentMethod === 'MERCADO_PAGO' ? '✓ Seleccionado' : 'Online'}
@@ -1566,7 +1568,7 @@ export default function HomeClient({
                   onClick={() => setPaymentMethod('CASH')}
                   className={`w-full p-3.5 sm:p-4 rounded-ui-lg border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                     paymentMethod === 'CASH'
-                      ? 'border-emerald-500 bg-gradient-to-r from-emerald-500/20 via-emerald-600/10 to-slate-950/90 ring-1 ring-emerald-500/60 shadow-soft shadow-emerald-500/20'
+                      ? 'border-emerald-500 bg-gradient-to-r from-emerald-500/20 via-emerald-600/10 to-surface-sunken/90 ring-1 ring-emerald-500/60 shadow-soft shadow-emerald-500/20'
                       : 'border-line bg-surface-sunken/60 hover:border-emerald-500/40 hover:bg-surface/50'
                   }`}
                 >
