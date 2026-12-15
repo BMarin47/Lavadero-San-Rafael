@@ -32,12 +32,8 @@ import { CalendarSlotPicker, isSlotPast, shouldDisableDate } from '@/components/
 import type { PaymentMethod } from '@/components/PaymentMethodSelector';
 import {
   Sparkles,
-  ShieldCheck,
   CreditCard,
-  Banknote,
   Clock,
-  MapPin,
-  Phone,
   CheckCircle2,
   AlertCircle,
   ArrowRight,
@@ -46,15 +42,16 @@ import {
   ExternalLink,
   Calendar,
   Car,
-  Droplets,
   Check,
   User as UserIcon,
   LogOut,
   ChevronDown,
   ChevronUp,
-  Loader2,
 } from 'lucide-react';
 import { GoogleIcon } from '@/components/GoogleIcon';
+import { SiteHeader } from '@/components/landing/SiteHeader';
+import { BookingAccess } from '@/components/landing/BookingAccess';
+import { Reveal, SectionHeading } from '@/components/landing/Reveal';
 
 
 // Componente para escuchar el retorno de Mercado Pago (?status=approved&id=...)
@@ -76,7 +73,25 @@ function MercadoPagoReturnHandler({
   return null;
 }
 
-export default function HomeClient({ initialUser }: { initialUser?: User | null }) {
+/**
+ * Las secciones estáticas de la portada llegan ya renderizadas desde el servidor (page.tsx),
+ * así no suman JavaScript ni trabajo de hidratación en el celular.
+ */
+export interface LandingSlots {
+  hero: React.ReactNode;
+  services: React.ReactNode;
+  afterPlans: React.ReactNode;
+  footer: React.ReactNode;
+  whatsAppFab: React.ReactNode;
+}
+
+export default function HomeClient({
+  initialUser,
+  landing,
+}: {
+  initialUser?: User | null;
+  landing: LandingSlots;
+}) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(initialUser ?? null);
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -728,9 +743,9 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
   };
 
   return (
-    <main className="min-h-screen relative bg-[#06090f] text-slate-100 overflow-x-hidden selection:bg-cyan-500 selection:text-slate-950">
+    <main className="min-h-screen relative bg-background text-ink overflow-x-clip">
       {/* Ambient Radial Mesh Background */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 ambient-lighting" />
+      {user && <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 ambient-lighting" />}
 
       {/* Escuchador de Retorno de Mercado Pago */}
       <Suspense fallback={null}>
@@ -778,71 +793,13 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
         </div>
       )}
 
-      {/* NAVBAR SUPERIOR MODERNA */}
-      <nav className="sticky top-0 z-40 w-full bg-slate-950/80 backdrop-blur-2xl border-b border-white/[0.08] transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-sky-500 to-blue-600 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/30">
-              <Droplets className="w-5 h-5 stroke-[2.5]" />
-            </div>
-            <div>
-              <span className="font-black text-base sm:text-lg tracking-tight text-white block leading-none">
-                Lavadero San Rafael
-              </span>
-              <span className="text-[10px] font-bold text-cyan-400 tracking-widest uppercase mt-0.5 block">
-                Detailing & Lavadero
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5">
-            <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              Turnos Online Habilitados
-            </div>
-
-            {/* Acceso a Superadministrador */}
-            {user && isSuperAdmin(user.email) && (
-              <Link
-                href="/admin"
-                className="shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 text-xs font-black transition-all shadow-md shadow-cyan-500/20 active:scale-95"
-                title="Acceder al Panel de Superadministrador"
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Panel Admin</span>
-                <span className="sm:hidden">Admin</span>
-              </Link>
-            )}
-
-            {/* Acceso a Cuenta si hay sesión activa, o botón Iniciar Sesión si no hay sesión */}
-            {user ? (
-              <Link
-                href="/dashboard"
-                className="shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-slate-200 hover:text-white border border-white/[0.1] text-xs font-bold transition-all"
-                title="Ir a mi cuenta"
-              >
-                <UserIcon className="w-3.5 h-3.5 text-cyan-400" />
-                <span className="hidden sm:inline">Mi Cuenta</span>
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleGoogleSignIn('/')}
-                disabled={isSigningInGoogle}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-950 text-xs font-black transition-all shadow-md shadow-cyan-500/20 active:scale-95 cursor-pointer disabled:opacity-60"
-                title="Iniciar Sesión con Google"
-              >
-                <GoogleIcon className="w-3.5 h-3.5 shrink-0" />
-                <span>{isSigningInGoogle ? 'Conectando...' : 'Iniciar Sesión'}</span>
-              </button>
-            )}
-
-          </div>
-        </div>
-      </nav>
+      {/* ENCABEZADO */}
+      <SiteHeader
+        isLoggedIn={Boolean(user)}
+        isAdmin={Boolean(user && isSuperAdmin(user.email))}
+        isSigningInGoogle={isSigningInGoogle}
+        onSignIn={() => handleGoogleSignIn('/')}
+      />
 
       {/* MODAL 1: REDIRECCIÓN AUTOMÁTICA A MERCADO PAGO */}
       {redirectingToMP && (
@@ -1052,119 +1009,32 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
         </nav>
       )}
 
-      {/* CONTENEDOR PRINCIPAL */}
-      <div className="relative z-10 w-full max-w-2xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-6 sm:space-y-8">
-        {/* 1. SECCIÓN DE INICIAR SESIÓN / AUTENTICACIÓN (PRIMERO DEBAJO DEL NAVBAR) */}
-        {!user ? (
-          <div className="space-y-6 sm:space-y-8 animate-in fade-in zoom-in-95 duration-500">
-            {/* BLOQUE DE INICIAR SESIÓN PRIMERO */}
-            <div className="luxury-glass-card rounded-3xl p-6 sm:p-10 text-center neon-border-cyan relative overflow-hidden">
-              {/* Resplandor superior sutil */}
-              <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-32 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="relative mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/30 border border-cyan-400/40 flex items-center justify-center text-cyan-400 shadow-xl shadow-cyan-500/20 mb-4 animate-float">
-                <Calendar className="w-8 h-8 text-cyan-400" />
-              </div>
-
-              <div className="space-y-2 max-w-md mx-auto relative z-10">
-                <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                  ¡Reserva tu turno online en 1 minuto!
-                </h2>
-                <p className="text-sm font-semibold text-cyan-300">
-                  Acceso rápido en 1 solo clic con Google
-                </p>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Inicia sesión de forma transparente con tu cuenta de Google. Sin contraseñas complicadas ni formularios que llenar.
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-col items-center justify-center gap-3 max-w-sm mx-auto relative z-10">
-                {/* Cartel de Ayuda Accesible para Personas Mayores */}
-                <div className="w-full text-left p-4 rounded-2xl bg-gradient-to-br from-cyan-950/70 via-slate-900/90 to-blue-950/70 border border-cyan-400/40 shadow-xl shadow-cyan-950/40 backdrop-blur-md relative overflow-hidden">
-                  <div className="flex items-start gap-3">
-                    <span className="text-2xl shrink-0 select-none">👋</span>
-                    <div className="space-y-1">
-                      <h4 className="text-xs sm:text-sm font-black text-cyan-300 tracking-tight leading-snug">
-                        ¿No sabés cómo ingresar?
-                      </h4>
-                      <p className="text-xs text-slate-100 font-medium leading-relaxed">
-                        Es muy fácil y seguro: solo <strong className="text-white font-bold underline decoration-cyan-400/50 underline-offset-2">tocá el botón blanco de abajo</strong> y elegí tu cuenta. <span className="text-cyan-200 font-bold">¡No tenés que inventar ninguna contraseña nueva!</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleGoogleSignIn('/')}
-                  disabled={isSigningInGoogle}
-                  className="w-full py-4 px-6 rounded-2xl bg-white hover:bg-slate-100 active:scale-95 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-3 shadow-2xl shadow-cyan-500/20 transition-all duration-200 cursor-pointer disabled:opacity-60 border border-slate-200"
-                >
-                  {isSigningInGoogle ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin text-slate-950" />
-                      <span>Conectando con Google...</span>
-                    </>
-                  ) : (
-                    <>
-                      <GoogleIcon className="w-5 h-5 shrink-0" />
-                      <span>Continuar con Google</span>
-                    </>
-                  )}
-                </button>
-
-                <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-400 pt-1">
-                  <span className="text-emerald-400 font-bold">✓ 100% Seguro</span>
-                  <span>•</span>
-                  <span>✓ Sin contraseñas</span>
-                  <span>•</span>
-                  <span>✓ Acceso inmediato</span>
-                </div>
-              </div>
+      {!user ? (
+        /* PORTADA PÚBLICA: hero, reserva, servicios, planes, por qué elegirnos, galería, opiniones y ubicación */
+        <>
+          {landing.hero}
+          <BookingAccess
+            isSigningInGoogle={isSigningInGoogle}
+            onSignIn={() => handleGoogleSignIn('/')}
+          />
+          {landing.services}
+          <section id="planes" aria-labelledby="planes-title" className="section defer-render pt-0">
+            <div className="container-site space-y-10 sm:space-y-12">
+              <SectionHeading
+                id="planes-title"
+                eyebrow="Planes mensuales"
+                title="Más lavados, mejor precio"
+              />
+              <Reveal className="mx-auto max-w-5xl">
+                <PlansAccordion initialVehicleType={vehicleType} defaultOpen />
+              </Reveal>
             </div>
-
-            {/* 2. SEGUNDO ELEMENTO: HERO SECTION (TÍTULO PRINCIPAL, DESCRIPCIÓN Y BADGES) */}
-            <header className="text-center space-y-4 max-w-xl mx-auto pt-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold backdrop-blur-xl shadow-lg shadow-cyan-500/10">
-                <span className="flex h-2 w-2 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
-                </span>
-                <MapPin className="w-3.5 h-3.5 text-cyan-400" />
-                <span>San Rafael, Mendoza • Turnos Online en Vivo</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl font-black whitespace-nowrap bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-100 to-cyan-400 drop-shadow-sm">
-                Lavadero San Rafael
-              </h1>
-
-              <p className="text-xs sm:text-base text-slate-300 max-w-md mx-auto font-normal leading-relaxed">
-                Lavadero Artesanal, Detailing & Turnos en Vivo. Calidad de detalle para que tu auto brille como recién salido de concesionaria.
-              </p>
-
-              {/* Badges de Beneficios */}
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-[11px] font-semibold text-slate-300">
-                  <Sparkles className="w-3 h-3 text-cyan-400" />
-                  Lavado Artesanal
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-[11px] font-semibold text-slate-300">
-                  <Clock className="w-3 h-3 text-emerald-400" />
-                  Cero Filas de Espera
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-[11px] font-semibold text-slate-300">
-                  <ShieldCheck className="w-3 h-3 text-sky-400" />
-                  Garantía Lavadero San Rafael
-                </span>
-              </div>
-            </header>
-
-            {/* 3. TERCER ELEMENTO (ABAJO DE TODO LO ANTERIOR): PLANES MENSUALES DE LAVADO */}
-            <section aria-label="Planes Mensuales de Lavado" className="pt-2">
-              <PlansAccordion initialVehicleType={vehicleType} />
-            </section>
-          </div>
-        ) : (
+          </section>
+          {landing.afterPlans}
+        </>
+      ) : (
+        /* CONTENEDOR DE RESERVA (usuario con sesión) */
+        <div className="relative z-10 w-full max-w-2xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-6 sm:space-y-8">
           /* FORMULARIO COMPACTO MOBILE PWA CON ACORDEÓN Y SELECTOR HORIZONTAL */
           <div className="space-y-3 animate-in fade-in duration-300">
             {/* Header Compacto App */}
@@ -1815,44 +1685,13 @@ export default function HomeClient({ initialUser }: { initialUser?: User | null 
               <PlansAccordion initialVehicleType={vehicleType} />
             </section>
           </div>
-        )}
+        </div>
+      )}
 
-        {/* PIE DE PÁGINA CONTEMPORÁNEO */}
-        <footer className="pt-6 mt-6 border-t border-white/[0.08] text-center space-y-2">
-          <div className="max-w-xl mx-auto space-y-2">
-            <h4 className="text-sm font-black text-white tracking-tight">
-              Lavadero San Rafael • Detailing & Lavadero
-            </h4>
-            <p className="text-xs text-slate-400">
-              San Rafael, Mendoza, Argentina • Contacto: +54 9 260 465-4255
-            </p>
-            <p className="text-[11px] text-slate-500">
-              Horarios: Lunes a Viernes de 09:00 a 13:00 y 16:00 a 20:00 hs • Sábados de 09:00 a 13:00 hs • Domingos cerrado
-            </p>
-          </div>
-
-          <p className="text-[11px] text-slate-600">
-            © {new Date().getFullYear()} Lavadero San Rafael. Todos los derechos reservados.
-          </p>
-        </footer>
-
-      </div>
+      {landing.footer}
 
       {/* Botón Flotante de WhatsApp para Contacto Inmediato */}
-      <a
-        href="https://wa.me/5492604654255?text=Hola%20Lavadero%20San%20Rafael,%20quisiera%20hacer%20una%20consulta%20sobre%20los%20turnos."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-2xl shadow-emerald-500/40 hover:scale-105 active:scale-95 transition-all duration-300 group cursor-pointer"
-        title="Consultar por WhatsApp (+54 9 260 465-4255)"
-      >
-        <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-950 opacity-40"></span>
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-slate-950"></span>
-        </span>
-        <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-950 group-hover:rotate-12 transition-transform shrink-0" />
-        <span className="whitespace-nowrap font-black">WhatsApp</span>
-      </a>
+      {landing.whatsAppFab}
     </main>
   );
 
