@@ -290,7 +290,7 @@ export class ScheduleService {
       };
     }
 
-    // 0. Validación estricta: solo fechas explícitamente habilitadas (2026-12-05, 2026-12-07, 2026-12-08)
+    // 0. Validación de agenda: fechas habilitadas según ALLOWED_BOOKING_DATES / agenda abierta (config.ts)
     if (!isAllowedBookingDate(trimmedDate)) {
       return {
         isOpen: false,

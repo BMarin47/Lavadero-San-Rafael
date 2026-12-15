@@ -145,7 +145,7 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
     });
   }, [slots, vehicleType, selectedDate]);
 
-  // Generar los días del calendario cubriendo las fechas permitidas (2026-12-05, 2026-12-07, 2026-12-08)
+  // Generar los días del calendario (ver ALLOWED_BOOKING_DATES en config.ts)
   // y mostrar todos los demás días como deshabilitados ("Ocupado", o "Cerrado" los domingos),
   // respetando America/Argentina/Mendoza (UTC-3) para evitar desfases de un día.
   const nextDays = React.useMemo(() => {
@@ -153,14 +153,16 @@ export const CalendarSlotPicker: React.FC<CalendarSlotPickerProps> = ({
     const [startY, startM, startD] = todayArg.split('-').map(Number);
     const startUtcNoon = Date.UTC(startY, startM - 1, startD, 15, 0, 0); // 12:00 en Mendoza (UTC-3)
 
-    const lastAllowed =
-      ALLOWED_BOOKING_DATES[ALLOWED_BOOKING_DATES.length - 1] || '2026-12-08';
-    const [endY, endM, endD] = lastAllowed.split('-').map(Number);
-    const minEndUtcNoon = Date.UTC(endY, endM - 1, endD, 15, 0, 0);
-
-    const diffDays =
-      Math.ceil((minEndUtcNoon - startUtcNoon) / (1000 * 60 * 60 * 24)) + 1;
-    const totalDays = Math.max(9, diffDays);
+    // Agenda abierta: se muestran 2 semanas. Con fechas especiales: hasta la última fecha de la lista.
+    let totalDays = 14;
+    const lastAllowed = ALLOWED_BOOKING_DATES[ALLOWED_BOOKING_DATES.length - 1];
+    if (lastAllowed) {
+      const [endY, endM, endD] = lastAllowed.split('-').map(Number);
+      const minEndUtcNoon = Date.UTC(endY, endM - 1, endD, 15, 0, 0);
+      const diffDays =
+        Math.ceil((minEndUtcNoon - startUtcNoon) / (1000 * 60 * 60 * 24)) + 1;
+      totalDays = Math.max(9, diffDays);
+    }
 
     const weekdayFormatter = new Intl.DateTimeFormat('es-AR', {
       weekday: 'short',
