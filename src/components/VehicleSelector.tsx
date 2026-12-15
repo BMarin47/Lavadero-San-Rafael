@@ -28,7 +28,7 @@ export interface VehicleSelectorProps {
 }
 
 const renderVehicleIcon = (type: VehicleType, compact: boolean) => {
-  const sizeClass = compact ? 'w-4 h-4' : 'w-5 h-5';
+  const sizeClass = compact ? 'w-5 h-5' : 'w-5 h-5';
   switch (type) {
     case 'CAR':
       return <Car className={`${sizeClass} stroke-[2.2]`} />;
@@ -65,15 +65,15 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({
       <div className="space-y-3">
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
               Categoría y Tamaño
             </span>
-            <span className="text-[10px] text-cyan-400 font-semibold">
+            <span className="text-xs text-brand-400 font-semibold">
               Tarifa base • Tiempo est.
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {vehicleTypes.map((type, idx) => {
               const cfg = VEHICLE_CONFIG[type];
               const isSelected = normalizeVehicleType(selectedType) === type;
@@ -87,12 +87,12 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({
                   whileHover={{ scale: 1.02, y: -1 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => handleCategoryClick(type)}
-                  className={`py-2.5 px-2 rounded-xl border text-center transition-colors duration-200 relative flex flex-col items-center justify-center cursor-pointer ${
+                  className={`min-h-[7.5rem] py-3 px-2 rounded-ui border text-center transition-colors duration-200 relative flex flex-col items-center justify-center cursor-pointer ${
                     isLastOdd ? 'col-span-2 sm:col-span-1' : ''
                   } ${
                     isSelected
-                      ? 'border-cyan-400 bg-gradient-to-b from-cyan-500/25 to-blue-600/15 text-white ring-1 ring-cyan-400/50 shadow-md shadow-cyan-500/20'
-                      : 'border-white/[0.08] bg-slate-950/60 text-slate-300 hover:border-cyan-400/30 hover:bg-slate-900/50'
+                      ? 'border-brand-400 bg-gradient-to-b from-brand-500/25 to-brand-600/15 text-ink ring-1 ring-brand-400/50 shadow-md shadow-brand-500/20'
+                      : 'border-line bg-surface-sunken/60 text-ink-muted hover:border-brand-400/30 hover:bg-surface/50'
                   }`}
                 >
                   <motion.div
@@ -103,23 +103,23 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({
                     }
                     transition={{ duration: 0.35, ease: 'easeOut' }}
                     className={`p-1 rounded-lg mb-0.5 ${
-                      isSelected ? 'text-cyan-400' : 'text-slate-400'
+                      isSelected ? 'text-brand-400' : 'text-ink-subtle'
                     }`}
                   >
                     {renderVehicleIcon(type, true)}
                   </motion.div>
-                  <div className="text-xs font-bold leading-tight text-white">
+                  <div className="text-sm font-bold leading-tight text-ink">
                     {cfg.label}
                   </div>
-                  <div className="text-[10px] text-slate-400 leading-tight mt-0.5">
+                  <div className="text-xs text-ink-subtle leading-tight mt-0.5">
                     {cfg.sublabel}
                   </div>
                   <div className="flex items-center justify-center gap-1.5 mt-1">
-                    <span className="text-[11px] font-black text-cyan-400">
+                    <span className="text-sm font-bold text-brand-300">
                       ${cfg.price.toLocaleString('es-AR')}
                     </span>
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-white/[0.06] text-slate-300 border border-white/[0.08] inline-flex items-center gap-0.5">
-                      <Clock className="w-2.5 h-2.5 text-cyan-400" />
+                    <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-white/[0.06] text-ink-muted border border-line inline-flex items-center gap-0.5">
+                      <Clock className="w-2.5 h-2.5 text-brand-400" />
                       {cfg.durationHours} hs
                     </span>
                   </div>

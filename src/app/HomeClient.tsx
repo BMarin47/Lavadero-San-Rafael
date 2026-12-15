@@ -745,7 +745,7 @@ export default function HomeClient({
   return (
     <main className="min-h-screen relative bg-background text-ink overflow-x-clip">
       {/* Ambient Radial Mesh Background */}
-      {user && <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 ambient-lighting" />}
+      {user && <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 hero-backdrop" />}
 
       {/* Escuchador de Retorno de Mercado Pago */}
       <Suspense fallback={null}>
@@ -754,16 +754,16 @@ export default function HomeClient({
 
       {/* Toast Notification Flotante */}
       {toastMessage && (
-        <div className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-50 p-4 rounded-2xl bg-slate-900/95 backdrop-blur-2xl border border-white/[0.12] shadow-2xl flex items-center gap-3.5 animate-in fade-in slide-in-from-top-4">
+        <div className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-50 p-4 rounded-ui-lg bg-surface/95 border border-line-strong shadow-soft flex items-center gap-3.5 animate-in fade-in slide-in-from-top-4">
           <div
-            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+            className={`w-9 h-9 rounded-ui flex items-center justify-center shrink-0 ${
               toastMessage.type === 'success'
                 ? 'bg-emerald-500/20 text-emerald-400'
                 : toastMessage.type === 'error'
                 ? 'bg-rose-500/20 text-rose-400'
                 : toastMessage.type === 'warning'
                 ? 'bg-amber-500/20 text-amber-400'
-                : 'bg-cyan-500/20 text-cyan-400'
+                : 'bg-brand-500/20 text-brand-400'
             }`}
           >
             {toastMessage.type === 'success' ? (
@@ -777,16 +777,16 @@ export default function HomeClient({
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-ink">
               {toastMessage.title}
             </p>
-            <p className="text-xs text-slate-300 mt-0.5 leading-snug">
+            <p className="text-xs text-ink-muted mt-0.5 leading-snug">
               {toastMessage.msg}
             </p>
           </div>
           <button
             onClick={() => setToastMessage(null)}
-            className="text-slate-500 hover:text-white p-1"
+            className="text-ink-subtle hover:text-ink p-1"
           >
             <X className="w-4 h-4" />
           </button>
@@ -803,45 +803,45 @@ export default function HomeClient({
 
       {/* MODAL 1: REDIRECCIÓN AUTOMÁTICA A MERCADO PAGO */}
       {redirectingToMP && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="w-full max-w-md bg-slate-900/95 border border-[#009EE3]/40 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl shadow-[#009EE3]/20">
-            <div className="relative mx-auto w-20 h-20 rounded-3xl bg-gradient-to-tr from-[#009EE3] to-[#00c8ff] flex items-center justify-center shadow-xl shadow-[#009EE3]/40 text-white">
+        <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 animate-in fade-in">
+          <div className="w-full max-w-md bg-surface/95 border border-[#009EE3]/40 rounded-ui-lg p-6 sm:p-8 text-center space-y-5 shadow-soft shadow-[#009EE3]/20">
+            <div className="relative mx-auto w-20 h-20 rounded-ui-lg bg-gradient-to-tr from-[#009EE3] to-[#00c8ff] flex items-center justify-center shadow-soft shadow-[#009EE3]/40 text-ink">
               <CreditCard className="w-10 h-10 animate-pulse" />
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#009EE3]/20 text-[#00c8ff] border border-[#009EE3]/30">
+              <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#009EE3]/20 text-[#00c8ff] border border-[#009EE3]/30">
                 Mercado Pago Oficial
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-white pt-1">
+              <h3 className="text-xl sm:text-2xl font-bold text-ink pt-1">
                 Conectando con Mercado Pago...
               </h3>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-ink-muted">
                 Tu turno fue pre-reservado. Te estamos redirigiendo para completar el pago de forma oficial y segura.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-950/80 border border-white/[0.08] text-left space-y-1.5 text-xs">
-              <div className="flex justify-between text-slate-300">
-                <span className="text-slate-400">Concepto:</span>
-                <span className="font-bold text-white text-right">{redirectingToMP.title}</span>
+            <div className="p-4 rounded-ui-lg bg-surface-sunken/80 border border-line text-left space-y-1.5 text-xs">
+              <div className="flex justify-between text-ink-muted">
+                <span className="text-ink-subtle">Concepto:</span>
+                <span className="font-bold text-ink text-right">{redirectingToMP.title}</span>
               </div>
-              <div className="flex justify-between text-slate-300 pt-1.5 border-t border-white/[0.08]">
-                <span className="text-slate-400">Total a abonar:</span>
-                <span className="font-black text-cyan-400 text-sm">
+              <div className="flex justify-between text-ink-muted pt-1.5 border-t border-line">
+                <span className="text-ink-subtle">Total a abonar:</span>
+                <span className="font-bold text-brand-400 text-sm">
                   ${redirectingToMP.amount.toLocaleString('es-AR')} ARS
                 </span>
               </div>
             </div>
 
-            <div className="w-full bg-slate-950 rounded-full h-2 overflow-hidden border border-white/[0.08]">
+            <div className="w-full bg-surface-sunken rounded-full h-2 overflow-hidden border border-line">
               <div className="bg-gradient-to-r from-[#009EE3] to-[#00c8ff] h-full rounded-full animate-pulse w-full" />
             </div>
 
             <div className="space-y-2 pt-2">
               <a
                 href={redirectingToMP.url}
-                className="w-full py-3.5 px-5 rounded-2xl bg-[#009EE3] hover:bg-[#0082c9] text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#009EE3]/30 transition-all active:scale-95 cursor-pointer"
+                className="w-full py-3.5 px-5 rounded-ui-lg bg-[#009EE3] hover:bg-[#0082c9] text-ink font-bold text-sm flex items-center justify-center gap-2 shadow-soft shadow-[#009EE3]/30 transition-all active:scale-95 cursor-pointer"
               >
                 <span>Hacé clic acá si no redirige automáticamente</span>
                 <ExternalLink className="w-4 h-4" />
@@ -850,7 +850,7 @@ export default function HomeClient({
               <button
                 type="button"
                 onClick={() => setRedirectingToMP(null)}
-                className="text-xs text-slate-400 hover:text-white pt-1 block mx-auto cursor-pointer"
+                className="text-xs text-ink-subtle hover:text-ink pt-1 block mx-auto cursor-pointer"
               >
                 Cancelar y volver al formulario
               </button>
@@ -861,24 +861,24 @@ export default function HomeClient({
 
       {/* MODAL 2: CONFIRMACIÓN PAGO EN EFECTIVO (WHATSAPP) */}
       {confirmedBookingData && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="w-full max-w-md bg-slate-900/95 border border-emerald-500/40 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl shadow-emerald-500/20">
-            <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
+        <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 animate-in fade-in">
+          <div className="w-full max-w-md bg-surface/95 border border-emerald-500/40 rounded-ui-lg p-6 sm:p-8 text-center space-y-5 shadow-soft shadow-emerald-500/20">
+            <div className="w-16 h-16 rounded-ui-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-soft shadow-emerald-500/20">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div className="space-y-1.5">
-              <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 Turno Confirmado
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-white pt-1">
+              <h3 className="text-xl sm:text-2xl font-bold text-ink pt-1">
                 ¡Reserva Lista con Éxito!
               </h3>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-ink-muted">
                 {confirmedBookingData.summaryText}
               </p>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-ink-subtle leading-relaxed">
               Enviamos el comprobante a tu correo electrónico. Si WhatsApp no se abrió de forma automática, hacé clic en el botón de abajo para enviar el mensaje con los detalles a nuestro número oficial (+54 9 260 465-4255):
             </p>
 
@@ -887,7 +887,7 @@ export default function HomeClient({
                 href={confirmedBookingData.whatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-600/25 transition-all active:scale-95 cursor-pointer"
+                className="w-full py-4 px-5 rounded-ui-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-ink font-bold text-sm flex items-center justify-center gap-2.5 shadow-soft shadow-emerald-600/25 transition-all active:scale-95 cursor-pointer"
               >
                 <MessageCircle className="w-5 h-5" />
                 <span>Abrir WhatsApp con Resumen</span>
@@ -896,7 +896,7 @@ export default function HomeClient({
               <button
                 type="button"
                 onClick={() => setConfirmedBookingData(null)}
-                className="text-xs text-slate-400 hover:text-white pt-1 block mx-auto cursor-pointer"
+                className="text-xs text-ink-subtle hover:text-ink pt-1 block mx-auto cursor-pointer"
               >
                 Cerrar ventana
               </button>
@@ -907,55 +907,55 @@ export default function HomeClient({
 
       {/* MODAL 3: RETORNO DE MERCADO PAGO (?status=approved, etc.) */}
       {mpReturnResult && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="w-full max-w-md bg-slate-900/95 border border-white/[0.1] rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 animate-in fade-in">
+          <div className="w-full max-w-md bg-surface/95 border border-line-strong rounded-ui-lg p-6 sm:p-8 text-center space-y-5 shadow-soft">
             {mpReturnResult.status === 'approved' ? (
               <>
-                <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
+                <div className="w-16 h-16 rounded-ui-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-soft shadow-emerald-500/20">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     Pago Aprobado
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-white">
+                  <h3 className="text-xl sm:text-2xl font-bold text-ink">
                     ¡Pago Confirmado por Mercado Pago!
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     Tu pago fue acreditado correctamente. El turno asignado para tu vehículo está asegurado. ¡Te esperamos en el lavadero!
                   </p>
                 </div>
               </>
             ) : mpReturnResult.status === 'pending' ? (
               <>
-                <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
+                <div className="w-16 h-16 rounded-ui-lg bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
                   <Clock className="w-8 h-8" />
                 </div>
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                     Pago Pendiente
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-white">
+                  <h3 className="text-xl sm:text-2xl font-bold text-ink">
                     Pago en Proceso
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     Tu pago está pendiente de acreditación en Mercado Pago. Apenas se complete recibirás la confirmación de tu turno.
                   </p>
                 </div>
               </>
             ) : (
               <>
-                <div className="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto">
+                <div className="w-16 h-16 rounded-ui-lg bg-rose-500/20 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto">
                   <AlertCircle className="w-8 h-8" />
                 </div>
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                  <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
                     No se completó el pago
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-white">
+                  <h3 className="text-xl sm:text-2xl font-bold text-ink">
                     Pago No Procesado
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     El pago no pudo ser completado en Mercado Pago. Podés reintentar abonar online o elegir la opción de pago en efectivo o transferencia.
                   </p>
                 </div>
@@ -965,7 +965,7 @@ export default function HomeClient({
             <button
               type="button"
               onClick={() => setMpReturnResult(null)}
-              className="w-full py-3.5 px-5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm transition-all cursor-pointer shadow-lg shadow-cyan-500/20"
+              className="w-full py-3.5 px-5 rounded-ui-lg bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-sm transition-all cursor-pointer shadow-soft shadow-brand-500/20"
             >
               Aceptar y Continuar
             </button>
@@ -975,24 +975,24 @@ export default function HomeClient({
 
       {/* BARRA DE SESIÓN DE USUARIO */}
       {user && (
-        <nav className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shadow-sm shadow-cyan-400" />
-            <span className="text-xs sm:text-sm font-black tracking-tight text-white">
-              Lavadero <span className="text-cyan-400">San Rafael</span>
+        <nav className="relative z-20 w-full max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex items-center justify-end sm:justify-between gap-3">
+          <div className="hidden sm:flex items-center gap-2">
+            <div className="w-2.5 h-2.5 rounded-full bg-brand-400" />
+            <span className="text-sm sm:text-base font-bold tracking-tight text-ink">
+              Lavadero <span className="text-brand-400">San Rafael</span>
             </span>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-3">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-bold text-xs shadow-sm transition-all duration-200 active:scale-95 cursor-pointer"
+              className="inline-flex min-h-10 items-center gap-1.5 px-3.5 rounded-ui bg-brand-500/10 hover:bg-brand-500/20 border border-brand-500/30 text-brand-300 font-semibold text-sm transition-colors duration-200 active:scale-95 cursor-pointer"
             >
-              <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Mis Turnos</span>
+              <Calendar className="w-3.5 h-3.5 text-brand-400" />
+              <span className="whitespace-nowrap">Mis Turnos</span>
             </Link>
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.07] border border-white/[0.12] text-xs text-slate-200 backdrop-blur-md">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-ui bg-white/[0.07] border border-line-strong text-xs text-ink">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-              <span className="max-w-[120px] sm:max-w-[200px] truncate font-medium text-slate-300">
+              <span className="max-w-[120px] sm:max-w-[200px] truncate font-medium text-ink-muted">
                 {user.email}
               </span>
             </div>
@@ -1000,10 +1000,10 @@ export default function HomeClient({
               type="button"
               onClick={handleSignOut}
               disabled={isSigningOut}
-              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 hover:border-rose-500/50 text-rose-300 hover:text-rose-100 font-bold text-xs shadow-sm transition-all duration-200 active:scale-95 cursor-pointer disabled:opacity-50"
+              className="inline-flex min-h-10 items-center gap-1.5 px-3.5 rounded-ui bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 hover:border-rose-500/50 text-rose-200 hover:text-rose-100 font-semibold text-sm transition-colors duration-200 active:scale-95 cursor-pointer disabled:opacity-50"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span>{isSigningOut ? 'Saliendo...' : 'Cerrar Sesión'}</span>
+              <span className="whitespace-nowrap">{isSigningOut ? 'Saliendo...' : 'Cerrar Sesión'}</span>
             </button>
           </div>
         </nav>
@@ -1034,29 +1034,29 @@ export default function HomeClient({
         </>
       ) : (
         /* CONTENEDOR DE RESERVA (usuario con sesión) */
-        <div className="relative z-10 w-full max-w-2xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-6 sm:space-y-8">
-          /* FORMULARIO COMPACTO MOBILE PWA CON ACORDEÓN Y SELECTOR HORIZONTAL */
-          <div className="space-y-3 animate-in fade-in duration-300">
+        <div className="relative z-10 w-full max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-8 space-y-6 sm:space-y-8">
+          {/* FORMULARIO COMPACTO MOBILE PWA CON ACORDEÓN Y SELECTOR HORIZONTAL */}
+          <div className="space-y-4">
             {/* Header Compacto App */}
-            <div className="text-center space-y-0.5 pb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400 flex items-center justify-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+            <div className="text-center space-y-1 pb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center justify-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-400" />
                 PWA Móvil • Lavadero San Rafael
               </span>
-              <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
                 Reserva de Turno
               </h2>
             </div>
 
             {/* INDICADOR DE PROGRESO DE 3 PASOS INTERACTIVO */}
-            <div className="p-3 rounded-2xl bg-slate-950/70 border border-white/[0.08] backdrop-blur-xl mb-3 shadow-lg">
+            <div className="p-4 rounded-ui-lg bg-surface border border-line shadow-soft-sm">
               <div className="flex items-center justify-between relative px-2">
                 {/* Línea base conectora */}
                 <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1 bg-white/[0.06] rounded-full z-0" />
 
                 {/* Línea conectora animada de progreso */}
                 <div
-                  className="absolute left-6 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 rounded-full z-0 transition-all duration-500 ease-out"
+                  className="absolute left-6 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-brand-400 via-brand-400 to-emerald-400 rounded-full z-0 transition-all duration-500 ease-out"
                   style={{
                     width:
                       selectedSlot && fullName.trim() && phone.trim()
@@ -1071,12 +1071,12 @@ export default function HomeClient({
                 <button
                   type="button"
                   onClick={() => setOpenSection('vehicle')}
-                  className="relative z-10 flex flex-col items-center gap-1 cursor-pointer group"
+                  className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group rounded-ui-sm"
                 >
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-all duration-300 ${
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                       openSection === 'vehicle'
-                        ? 'bg-cyan-500 text-slate-950 ring-4 ring-cyan-400/30 shadow-md shadow-cyan-500/30'
+                        ? 'bg-brand-500 text-slate-950 ring-4 ring-brand-400/30 shadow-md shadow-brand-500/30'
                         : 'bg-emerald-500 text-slate-950 ring-2 ring-emerald-400/40 shadow-md shadow-emerald-500/30'
                     }`}
                   >
@@ -1087,8 +1087,8 @@ export default function HomeClient({
                     )}
                   </div>
                   <span
-                    className={`text-[10px] font-bold ${
-                      openSection === 'vehicle' ? 'text-cyan-300' : 'text-slate-400'
+                    className={`text-xs font-bold ${
+                      openSection === 'vehicle' ? 'text-brand-300' : 'text-ink-subtle'
                     }`}
                   >
                     Vehículo
@@ -1099,15 +1099,15 @@ export default function HomeClient({
                 <button
                   type="button"
                   onClick={() => setOpenSection('datetime')}
-                  className="relative z-10 flex flex-col items-center gap-1 cursor-pointer group"
+                  className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group rounded-ui-sm"
                 >
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-all duration-300 ${
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                       selectedSlot
                         ? 'bg-emerald-500 text-slate-950 ring-2 ring-emerald-400/40 shadow-md shadow-emerald-500/30'
                         : openSection === 'datetime'
-                        ? 'bg-cyan-500 text-slate-950 ring-4 ring-cyan-400/30 shadow-md shadow-cyan-500/30'
-                        : 'bg-slate-900 border border-white/[0.1] text-slate-400'
+                        ? 'bg-brand-500 text-slate-950 ring-4 ring-brand-400/30 shadow-md shadow-brand-500/30'
+                        : 'bg-surface border border-line-strong text-ink-subtle'
                     }`}
                   >
                     {selectedSlot ? (
@@ -1117,8 +1117,8 @@ export default function HomeClient({
                     )}
                   </div>
                   <span
-                    className={`text-[10px] font-bold ${
-                      openSection === 'datetime' ? 'text-cyan-300' : 'text-slate-400'
+                    className={`text-xs font-bold ${
+                      openSection === 'datetime' ? 'text-brand-300' : 'text-ink-subtle'
                     }`}
                   >
                     Fecha y Hora
@@ -1129,15 +1129,15 @@ export default function HomeClient({
                 <button
                   type="button"
                   onClick={() => setOpenSection('contact')}
-                  className="relative z-10 flex flex-col items-center gap-1 cursor-pointer group"
+                  className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group rounded-ui-sm"
                 >
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-all duration-300 ${
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                       fullName.trim() && phone.trim()
                         ? 'bg-emerald-500 text-slate-950 ring-2 ring-emerald-400/40 shadow-md shadow-emerald-500/30'
                         : openSection === 'contact'
-                        ? 'bg-cyan-500 text-slate-950 ring-4 ring-cyan-400/30 shadow-md shadow-cyan-500/30'
-                        : 'bg-slate-900 border border-white/[0.1] text-slate-400'
+                        ? 'bg-brand-500 text-slate-950 ring-4 ring-brand-400/30 shadow-md shadow-brand-500/30'
+                        : 'bg-surface border border-line-strong text-ink-subtle'
                     }`}
                   >
                     {fullName.trim() && phone.trim() ? (
@@ -1147,8 +1147,8 @@ export default function HomeClient({
                     )}
                   </div>
                   <span
-                    className={`text-[10px] font-bold ${
-                      openSection === 'contact' ? 'text-cyan-300' : 'text-slate-400'
+                    className={`text-xs font-bold ${
+                      openSection === 'contact' ? 'text-brand-300' : 'text-ink-subtle'
                     }`}
                   >
                     Tus Datos
@@ -1160,43 +1160,43 @@ export default function HomeClient({
             {/* ============================================================== */}
             {/* PASO 1: VEHÍCULO (ACORDEÓN ANIMADO) */}
             {/* ============================================================== */}
-            <div className="rounded-2xl overflow-hidden border border-white/[0.08] bg-slate-950/60 backdrop-blur-xl transition-all duration-300">
+            <div className="rounded-ui-lg overflow-hidden border border-line bg-surface-sunken/60 transition-all duration-300">
               <button
                 type="button"
                 onClick={() => setOpenSection((prev) => (prev === 'vehicle' ? 'vehicle' : 'vehicle'))}
-                className={`w-full p-3 sm:p-3.5 flex items-center justify-between text-left transition-all cursor-pointer ${
+                className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'vehicle'
-                    ? 'bg-slate-900/90 border-b border-white/[0.06]'
+                    ? 'bg-surface/90 border-b border-line'
                     : 'hover:bg-white/[0.03]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 border border-cyan-500/30">
-                    <Car className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-ui bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 border border-brand-500/30">
+                    <Car className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ink-subtle flex items-center gap-1.5 whitespace-nowrap">
                       <span>Paso 1</span>
-                      <span className="text-slate-600">•</span>
+                      <span className="text-ink-subtle">•</span>
                       <span>Vehículo</span>
                     </div>
-                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                    <div className="text-sm sm:text-base font-bold text-ink leading-snug line-clamp-2 break-words">
                       {vehicleSummaryDisplay}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs font-black text-cyan-400">
+                  <span className="text-xs font-bold text-brand-400">
                     ${currentTotal.toLocaleString('es-AR')}
                   </span>
-                  <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-brand-500/10 text-brand-300 border border-brand-500/20">
                     {openSection === 'vehicle' ? 'Editando' : '✓ Listo'}
                   </span>
                   {openSection === 'vehicle' ? (
-                    <ChevronUp className="w-4 h-4 text-slate-400" />
+                    <ChevronUp className="w-4 h-4 text-ink-subtle" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                    <ChevronDown className="w-4 h-4 text-ink-subtle" />
                   )}
                 </div>
               </button>
@@ -1211,7 +1211,7 @@ export default function HomeClient({
                     transition={{ duration: 0.28, ease: 'easeInOut' }}
                     className="overflow-hidden"
                   >
-                    <div className="p-3 sm:p-3.5 space-y-3 bg-slate-900/40">
+                    <div className="p-4 space-y-4 bg-surface-sunken/40">
                       <VehicleSelector
                         selectedType={vehicleType}
                         onTypeChange={(type) => {
@@ -1230,7 +1230,7 @@ export default function HomeClient({
                       <button
                         type="button"
                         onClick={() => setOpenSection('datetime')}
-                        className="w-full py-2.5 px-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.99]"
+                        className="w-full min-h-12 py-3 px-4 rounded-ui bg-brand-500/15 hover:bg-brand-500/25 border border-brand-500/30 text-brand-300 font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
                       >
                         <span>Continuar a Fecha y Turno</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -1244,33 +1244,33 @@ export default function HomeClient({
             {/* ============================================================== */}
             {/* PASO 2: FECHA Y TURNO (ACORDEÓN ANIMADO) */}
             {/* ============================================================== */}
-            <div className="rounded-2xl overflow-hidden border border-white/[0.08] bg-slate-950/60 backdrop-blur-xl transition-all duration-300">
+            <div className="rounded-ui-lg overflow-hidden border border-line bg-surface-sunken/60 transition-all duration-300">
               <button
                 type="button"
                 onClick={() => setOpenSection((prev) => (prev === 'datetime' ? 'datetime' : 'datetime'))}
-                className={`w-full p-3 sm:p-3.5 flex items-center justify-between text-left transition-all cursor-pointer ${
+                className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'datetime'
-                    ? 'bg-slate-900/90 border-b border-white/[0.06]'
+                    ? 'bg-surface/90 border-b border-line'
                     : 'hover:bg-white/[0.03]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${
+                    className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 border ${
                       selectedSlot
-                        ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30'
-                        : 'bg-white/[0.05] text-slate-400 border-white/[0.08]'
+                        ? 'bg-brand-500/20 text-brand-400 border-brand-500/30'
+                        : 'bg-white/[0.05] text-ink-subtle border-line'
                     }`}
                   >
-                    <Calendar className="w-4 h-4" />
+                    <Calendar className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ink-subtle flex items-center gap-1.5 whitespace-nowrap">
                       <span>Paso 2</span>
-                      <span className="text-slate-600">•</span>
+                      <span className="text-ink-subtle">•</span>
                       <span>Fecha y Horario</span>
                     </div>
-                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                    <div className="text-sm sm:text-base font-bold text-ink leading-snug line-clamp-2 break-words">
                       {selectedSlot
                         ? `${formatDateToAR(selectedDate)} • ${selectedSlot.startTime} a ${selectedSlot.endTime} hs`
                         : selectedDate
@@ -1282,7 +1282,7 @@ export default function HomeClient({
 
                 <div className="flex items-center gap-2 shrink-0">
                   <span
-                    className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border ${
+                    className={`text-[11px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border ${
                       selectedSlot
                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                         : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
@@ -1291,9 +1291,9 @@ export default function HomeClient({
                     {openSection === 'datetime' ? 'Editando' : selectedSlot ? '✓ Listo' : 'Pendiente'}
                   </span>
                   {openSection === 'datetime' ? (
-                    <ChevronUp className="w-4 h-4 text-slate-400" />
+                    <ChevronUp className="w-4 h-4 text-ink-subtle" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                    <ChevronDown className="w-4 h-4 text-ink-subtle" />
                   )}
                 </div>
               </button>
@@ -1308,7 +1308,7 @@ export default function HomeClient({
                     transition={{ duration: 0.28, ease: 'easeInOut' }}
                     className="overflow-hidden"
                   >
-                    <div className="p-3 sm:p-3.5 space-y-3 bg-slate-900/40">
+                    <div className="p-4 space-y-4 bg-surface-sunken/40">
                       <CalendarSlotPicker
                         selectedDate={selectedDate}
                         onDateChange={(d) => {
@@ -1334,34 +1334,34 @@ export default function HomeClient({
             <div
               ref={step3Ref}
               id="paso-3-contacto"
-              className="scroll-mt-20 rounded-2xl overflow-hidden border border-white/[0.08] bg-slate-950/60 backdrop-blur-xl transition-all duration-300"
+              className="scroll-mt-20 rounded-ui-lg overflow-hidden border border-line bg-surface-sunken/60 transition-all duration-300"
             >
               <button
                 type="button"
                 onClick={() => setOpenSection((prev) => (prev === 'contact' ? 'contact' : 'contact'))}
-                className={`w-full p-3 sm:p-3.5 flex items-center justify-between text-left transition-all cursor-pointer ${
+                className={`w-full p-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                   openSection === 'contact'
-                    ? 'bg-slate-900/90 border-b border-white/[0.06]'
+                    ? 'bg-surface/90 border-b border-line'
                     : 'hover:bg-white/[0.03]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${
+                    className={`w-10 h-10 rounded-ui flex items-center justify-center shrink-0 border ${
                       fullName.trim() && phone.trim()
-                        ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30'
-                        : 'bg-white/[0.05] text-slate-400 border-white/[0.08]'
+                        ? 'bg-brand-500/20 text-brand-400 border-brand-500/30'
+                        : 'bg-white/[0.05] text-ink-subtle border-line'
                     }`}
                   >
-                    <UserIcon className="w-4 h-4" />
+                    <UserIcon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ink-subtle flex items-center gap-1.5 whitespace-nowrap">
                       <span>Paso 3</span>
-                      <span className="text-slate-600">•</span>
+                      <span className="text-ink-subtle">•</span>
                       <span>Contacto</span>
                     </div>
-                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                    <div className="text-sm sm:text-base font-bold text-ink leading-snug line-clamp-2 break-words">
                       {fullName.trim() ? fullName.trim() : 'Tus Datos'}
                       {phone.trim() ? ` • +54 9 ${phone.replace(/\D/g, '')}` : ''}
                     </div>
@@ -1370,7 +1370,7 @@ export default function HomeClient({
 
                 <div className="flex items-center gap-2 shrink-0">
                   <span
-                    className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border ${
+                    className={`text-[11px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border ${
                       fullName.trim() && phone.trim()
                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                         : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
@@ -1379,9 +1379,9 @@ export default function HomeClient({
                     {openSection === 'contact' ? 'Editando' : fullName.trim() && phone.trim() ? '✓ Listo' : 'Pendiente'}
                   </span>
                   {openSection === 'contact' ? (
-                    <ChevronUp className="w-4 h-4 text-slate-400" />
+                    <ChevronUp className="w-4 h-4 text-ink-subtle" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                    <ChevronDown className="w-4 h-4 text-ink-subtle" />
                   )}
                 </div>
               </button>
@@ -1396,30 +1396,30 @@ export default function HomeClient({
                     transition={{ duration: 0.28, ease: 'easeInOut' }}
                     className="overflow-hidden"
                   >
-                    <div className="p-3 sm:p-3.5 space-y-2.5 bg-slate-900/40">
+                    <div className="p-4 space-y-4 bg-surface-sunken/40">
                       {/* Estado de Cuenta / Sesión de Google */}
                       {user ? (
-                        <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-2 text-xs">
+                        <div className="p-2.5 rounded-ui bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-2 text-xs">
                           <div className="flex items-center gap-2 min-w-0">
                             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                             <div className="min-w-0">
-                              <span className="text-white font-bold block truncate">
+                              <span className="text-ink font-bold block truncate">
                                 {fullName || user.user_metadata?.full_name || 'Cliente'}
                               </span>
-                              <span className="text-[11px] text-slate-400 block truncate">{user.email}</span>
+                              <span className="text-xs text-ink-subtle block truncate">{user.email}</span>
                             </div>
                           </div>
-                          <span className="shrink-0 text-[10px] font-black uppercase text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">
+                          <span className="shrink-0 text-xs font-bold uppercase text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">
                             Google Conectado
                           </span>
                         </div>
                       ) : (
-                        <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="p-3 rounded-ui bg-brand-500/10 border border-brand-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                           <div className="space-y-0.5">
-                            <span className="text-xs font-bold text-white block">
+                            <span className="text-xs font-bold text-ink block">
                               ¿Querés guardar tus turnos en tu cuenta?
                             </span>
-                            <span className="text-[11px] text-slate-300 block">
+                            <span className="text-xs text-ink-muted block">
                               Iniciá sesión en 1 solo clic con Google para autorrellenar tus datos.
                             </span>
                           </div>
@@ -1427,7 +1427,7 @@ export default function HomeClient({
                             type="button"
                             onClick={() => handleGoogleSignIn('/')}
                             disabled={isSigningInGoogle}
-                            className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-xs shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                            className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-ui bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
                           >
                             <GoogleIcon className="w-3.5 h-3.5 shrink-0" />
                             <span>Entrar con Google</span>
@@ -1435,10 +1435,10 @@ export default function HomeClient({
                         </div>
                       )}
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {/* Nombre y Apellido */}
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                          <label className="text-sm font-semibold text-ink block mb-1.5">
                             Nombre y Apellido *
                           </label>
                           <input
@@ -1454,17 +1454,17 @@ export default function HomeClient({
                               setFullName(clean);
                             }}
                             placeholder="Ej: Juan Pérez"
-                            className="w-full px-3 py-2 text-xs rounded-xl bg-slate-950/80 border border-white/[0.09] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 shadow-inner"
+                            className="w-full min-h-12 px-3.5 py-3 text-base rounded-ui bg-surface-sunken border border-line-strong text-ink placeholder-ink-subtle focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-400/40 transition-colors"
                           />
                         </div>
 
                         {/* WhatsApp */}
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                          <label className="text-sm font-semibold text-ink block mb-1.5">
                             WhatsApp / Celular *
                           </label>
-                          <div className="flex rounded-xl bg-slate-950/80 border border-white/[0.09] focus-within:border-cyan-400 focus-within:ring-1 focus-within:ring-cyan-400/50 overflow-hidden shadow-inner">
-                            <span className="inline-flex items-center px-3 bg-white/[0.04] border-r border-white/[0.08] text-[10px] sm:text-xs font-black text-cyan-400 select-none whitespace-nowrap shrink-0">
+                          <div className="flex min-h-12 rounded-ui bg-surface-sunken border border-line-strong focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-400/40 overflow-hidden transition-colors">
+                            <span className="inline-flex items-center px-3.5 bg-white/[0.04] border-r border-line text-base font-semibold text-brand-300 select-none whitespace-nowrap shrink-0">
                               +54 9
                             </span>
                             <input
@@ -1480,7 +1480,7 @@ export default function HomeClient({
                                 setPhone(val.slice(0, 18));
                               }}
                               placeholder="260 465-4255"
-                              className="w-full min-w-0 px-2.5 py-2 text-xs bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none"
+                              className="w-full min-w-0 px-3 py-3 text-base bg-transparent text-ink placeholder-ink-subtle focus:outline-none"
                             />
                           </div>
                         </div>
@@ -1488,7 +1488,7 @@ export default function HomeClient({
 
                       {/* Indicaciones Opcionales */}
                       <div>
-                        <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                        <label className="text-sm font-semibold text-ink block mb-1.5">
                           Indicaciones Especiales (Opcional)
                         </label>
                         <input
@@ -1500,7 +1500,7 @@ export default function HomeClient({
                             setNotes(clean);
                           }}
                           placeholder="Ej: Cuidado con llantas, retirar por la tarde"
-                          className="w-full px-3 py-1.5 text-xs rounded-xl bg-slate-950/60 border border-white/[0.07] text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-400"
+                          className="w-full min-h-12 px-3.5 py-3 text-base rounded-ui bg-surface-sunken border border-line-strong text-ink placeholder-ink-subtle focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-400/40 transition-colors"
                         />
                       </div>
                     </div>
@@ -1513,12 +1513,12 @@ export default function HomeClient({
             {/* SELECTOR DE PAGO INTEGRADO (DOS BOTONES PÍLDORA COMPACTOS) */}
             {/* ============================================================== */}
             <div className="pt-0.5">
-              <div className="flex items-center justify-between mb-1 px-0.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <CreditCard className="w-3 h-3 text-cyan-400" />
+              <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
+                <span className="text-sm font-semibold text-ink flex items-center gap-1.5">
+                  <CreditCard className="w-4 h-4 text-brand-400" />
                   <span>Método de Pago</span>
                 </span>
-                <span className="text-[10px] text-slate-500">Seleccioná tu forma de abono</span>
+                <span className="text-xs text-ink-subtle">Seleccioná tu forma de abono</span>
               </div>
 
               <div className="space-y-2">
@@ -1528,30 +1528,30 @@ export default function HomeClient({
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setPaymentMethod('MERCADO_PAGO')}
-                  className={`w-full p-3.5 sm:p-4 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
+                  className={`w-full p-3.5 sm:p-4 rounded-ui-lg border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                     paymentMethod === 'MERCADO_PAGO'
-                      ? 'border-[#009EE3] bg-gradient-to-r from-[#009EE3]/20 via-[#009EE3]/10 to-slate-950/90 ring-1 ring-[#009EE3]/50 shadow-lg shadow-[#009EE3]/20'
-                      : 'border-white/[0.08] bg-slate-950/60 hover:border-[#009EE3]/40 hover:bg-slate-900/50'
+                      ? 'border-[#009EE3] bg-gradient-to-r from-[#009EE3]/20 via-[#009EE3]/10 to-slate-950/90 ring-1 ring-[#009EE3]/50 shadow-soft shadow-[#009EE3]/20'
+                      : 'border-line bg-surface-sunken/60 hover:border-[#009EE3]/40 hover:bg-surface/50'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#009EE3]/20 border border-[#009EE3]/40 flex items-center justify-center text-[#00c8ff] shrink-0">
+                    <div className="w-10 h-10 rounded-ui bg-[#009EE3]/20 border border-[#009EE3]/40 flex items-center justify-center text-[#00c8ff] shrink-0">
                       <CreditCard className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-sm font-extrabold text-white">
+                      <div className="text-sm font-bold text-ink">
                         Mercado Pago Oficial
                       </div>
-                      <div className="text-xs text-slate-400">
+                      <div className="text-xs text-ink-subtle">
                         Tarjetas de débito, crédito o dinero en cuenta
                       </div>
                     </div>
                   </div>
                   <span
-                    className={`text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-wider shadow-sm shrink-0 ${
+                    className={`text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider shadow-sm shrink-0 ${
                       paymentMethod === 'MERCADO_PAGO'
-                        ? 'bg-[#009EE3] text-white'
-                        : 'bg-white/[0.06] text-slate-400'
+                        ? 'bg-[#009EE3] text-ink'
+                        : 'bg-white/[0.06] text-ink-subtle'
                     }`}
                   >
                     {paymentMethod === 'MERCADO_PAGO' ? '✓ Seleccionado' : 'Online'}
@@ -1564,20 +1564,20 @@ export default function HomeClient({
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setPaymentMethod('CASH')}
-                  className={`w-full p-3.5 sm:p-4 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
+                  className={`w-full p-3.5 sm:p-4 rounded-ui-lg border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                     paymentMethod === 'CASH'
-                      ? 'border-emerald-500 bg-gradient-to-r from-emerald-500/20 via-emerald-600/10 to-slate-950/90 ring-1 ring-emerald-500/60 shadow-lg shadow-emerald-500/20'
-                      : 'border-white/[0.08] bg-slate-950/60 hover:border-emerald-500/40 hover:bg-slate-900/50'
+                      ? 'border-emerald-500 bg-gradient-to-r from-emerald-500/20 via-emerald-600/10 to-slate-950/90 ring-1 ring-emerald-500/60 shadow-soft shadow-emerald-500/20'
+                      : 'border-line bg-surface-sunken/60 hover:border-emerald-500/40 hover:bg-surface/50'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-2xl select-none leading-none">💵</span>
-                    <div className="text-sm sm:text-base font-extrabold text-white leading-tight text-left">
+                    <div className="text-sm font-bold text-ink leading-tight text-left">
                       <div>Efectivo o</div>
                       <div>transferencia</div>
                     </div>
                   </div>
-                  <span className="px-3.5 py-1.5 rounded-full font-black text-xs uppercase tracking-wider bg-[#10b981] text-slate-950 shadow-sm shrink-0">
+                  <span className="px-3.5 py-1.5 rounded-full font-bold text-xs uppercase tracking-wider bg-[#10b981] text-slate-950 shadow-sm shrink-0">
                     5% OFF
                   </span>
                 </motion.button>
@@ -1588,30 +1588,30 @@ export default function HomeClient({
             {/* RESUMEN COMPACTO Y BOTÓN DE ACCIÓN DINÁMICO */}
             {/* ============================================================== */}
             <div
-              className={`p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 space-y-2.5 backdrop-blur-xl ${
+              className={`p-3.5 sm:p-4 rounded-ui-lg border transition-all duration-300 space-y-2.5 ${
                 paymentMethod === 'MERCADO_PAGO'
-                  ? 'bg-slate-900/80 border-cyan-500/30 shadow-xl shadow-cyan-950/20'
-                  : 'bg-slate-900/80 border-emerald-500/30 shadow-xl shadow-emerald-950/20'
+                  ? 'bg-surface/80 border-brand-500/30 shadow-soft shadow-brand-900/20'
+                  : 'bg-surface/80 border-emerald-500/30 shadow-soft shadow-emerald-950/20'
               }`}
             >
               {/* Línea Resumen de Reserva */}
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
+              <div className="flex items-center justify-between border-b border-line pb-2">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-ink-subtle block">
                       Total Reserva
                     </span>
                     {paymentMethod === 'CASH' && (
-                      <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                         5% OFF
                       </span>
                     )}
                   </div>
-                  <div className="text-xl sm:text-2xl font-black text-white leading-tight flex items-baseline gap-1.5">
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight flex items-baseline gap-1.5">
                     ${currentTotal.toLocaleString('es-AR')}{' '}
-                    <span className="text-[10px] font-normal text-slate-400">ARS</span>
+                    <span className="text-xs font-normal text-ink-subtle">ARS</span>
                     {paymentMethod === 'CASH' && (
-                      <span className="text-xs line-through text-slate-500 font-semibold">
+                      <span className="text-xs line-through text-ink-subtle font-semibold">
                         ${baseVehiclePrice.toLocaleString('es-AR')}
                       </span>
                     )}
@@ -1619,10 +1619,10 @@ export default function HomeClient({
                 </div>
 
                 <div className="text-right space-y-0.5">
-                  <div className="text-xs font-black text-white truncate max-w-[170px]">
+                  <div className="text-xs font-bold text-ink truncate max-w-[170px]">
                     {vehicleSummaryDisplay}
                   </div>
-                  <div className="text-[11px] font-semibold text-cyan-400 truncate max-w-[170px]">
+                  <div className="text-xs font-semibold text-brand-400 truncate max-w-[170px]">
                     {selectedSlot ? `${formatDateToAR(selectedDate)} (${selectedSlot.startTime} hs)` : 'Sin turno elegido'}
                   </div>
                 </div>
@@ -1635,17 +1635,12 @@ export default function HomeClient({
                 whileHover={!submitting && selectedSlot ? { scale: 1.02 } : undefined}
                 whileTap={!submitting && selectedSlot ? { scale: 0.98 } : undefined}
                 onClick={handleSubmitBooking}
-                className={`w-full py-3.5 px-4 rounded-xl font-black text-sm tracking-wide transition-all duration-200 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-lg relative overflow-hidden ${
+                className={`w-full min-h-[3.25rem] py-3.5 px-4 rounded-ui font-bold text-base transition-colors duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer shadow-soft relative overflow-hidden ${
                   paymentMethod === 'MERCADO_PAGO'
-                    ? 'bg-gradient-to-r from-[#009EE3] via-sky-500 to-cyan-500 text-white shadow-[#009EE3]/25'
-                    : 'bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-slate-950 shadow-emerald-500/25'
+                    ? 'bg-[#009EE3] hover:bg-[#0089c7] text-ink shadow-[#009EE3]/25'
+                    : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/25'
                 }`}
               >
-                {/* Haz de luz animado (Shimmer beam) */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                  <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg] animate-shimmer-sweep" />
-                </div>
-
                 {submitting ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -1671,7 +1666,7 @@ export default function HomeClient({
                 )}
               </motion.button>
 
-              <p className="text-[10px] text-center text-slate-400 leading-tight">
+              <p className="text-xs text-center text-ink-subtle leading-snug">
                 {paymentMethod === 'MERCADO_PAGO' ? (
                   <>🔒 Checkout Pro seguro. Guarda tu turno y te redirige a abonar online.</>
                 ) : (
